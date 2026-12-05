@@ -17,6 +17,7 @@ import org.fossify.contacts.dialogs.ManageAutoBackupsDialog
 import org.fossify.contacts.dialogs.ManageVisibleFieldsDialog
 import org.fossify.contacts.dialogs.ManageVisibleTabsDialog
 import org.fossify.contacts.extensions.*
+import org.fossify.contacts.helpers.applyIosSettingsStyle
 import org.fossify.contacts.helpers.VcfExporter
 import java.io.OutputStream
 import java.util.Locale
@@ -36,7 +37,6 @@ class SettingsActivity : SimpleActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setupEdgeToEdge(padBottomSystem = listOf(binding.settingsNestedScrollview))
-        setupMaterialScrollListener(binding.settingsNestedScrollview, binding.settingsAppbar)
     }
 
     override fun onResume() {
@@ -76,6 +76,8 @@ class SettingsActivity : SimpleActivity() {
         ).forEach {
             it.setTextColor(getProperPrimaryColor())
         }
+
+        applyIosSettingsStyle(binding.settingsHolder, binding.settingsToolbar)
     }
 
     private fun setupCustomizeColors() {

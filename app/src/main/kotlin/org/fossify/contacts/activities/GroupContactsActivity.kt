@@ -16,12 +16,16 @@ import org.fossify.contacts.R
 import org.fossify.contacts.adapters.ContactsAdapter
 import org.fossify.contacts.databinding.ActivityGroupContactsBinding
 import org.fossify.contacts.dialogs.SelectContactsDialog
+import org.fossify.contacts.extensions.config
 import org.fossify.contacts.extensions.handleGenericContactClick
 import org.fossify.contacts.extensions.viewContact
 import org.fossify.contacts.helpers.GROUP
 import org.fossify.contacts.helpers.LOCATION_GROUP_CONTACTS
 import org.fossify.contacts.interfaces.RefreshContactsListener
 import org.fossify.contacts.interfaces.RemoveFromGroupListener
+import org.fossify.contacts.helpers.applyIosToolbarStyle
+import org.fossify.contacts.helpers.getIosSeparatorColor
+import org.fossify.contacts.views.IosListDecoration
 
 class GroupContactsActivity : SimpleActivity(), RemoveFromGroupListener, RefreshContactsListener {
     private var allContacts = ArrayList<Contact>()
@@ -43,16 +47,13 @@ class GroupContactsActivity : SimpleActivity(), RemoveFromGroupListener, Refresh
         setupEdgeToEdge(
             padBottomImeAndSystem = listOf(binding.groupContactsList)
         )
-        setupMaterialScrollListener(binding.groupContactsList, binding.groupContactsAppbar)
+        binding.groupContactsList.addItemDecoration(listDecoration)
 
         group = intent.extras?.getSerializable(GROUP) as Group
         binding.groupContactsToolbar.title = group.title
 
-        binding.groupContactsFab.setOnClickListener {
-            if (wasInit) {
-                fabClicked()
-            }
-        }
+        // like on iOS, adding is done by the + button of the navigation bar
+        binding.groupContactsFab.beGone()
 
         binding.groupContactsPlaceholder2.setOnClickListener {
             fabClicked()
@@ -60,19 +61,28 @@ class GroupContactsActivity : SimpleActivity(), RemoveFromGroupListener, Refresh
 
         val properPrimaryColor = getProperPrimaryColor()
         binding.groupContactsFastscroller.updateColors(properPrimaryColor)
-        binding.groupContactsPlaceholder2.underlineText()
         binding.groupContactsPlaceholder2.setTextColor(properPrimaryColor)
+    }
+
+    // iOS-like plain list with inset hairlines
+    private val listDecoration by lazy {
+        val insetDimen = if (config.showContactThumbnails) R.dimen.ios_contact_detailed_text_start else R.dimen.ios_list_horizontal_margin
+        IosListDecoration(context = this, separatorStartInsetPx = resources.getDimensionPixelSize(insetDimen))
     }
 
     override fun onResume() {
         super.onResume()
         refreshContacts()
         setupTopAppBar(binding.groupContactsAppbar, NavigationIcon.Arrow)
+        applyIosToolbarStyle(binding.groupContactsToolbar, getProperBackgroundColor())
+        listDecoration.separatorColor = getIosSeparatorColor()
+        binding.groupContactsList.invalidateItemDecorations()
     }
 
     private fun setupOptionsMenu() {
         binding.groupContactsToolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
+                R.id.add_contacts_to_group -> if (wasInit) fabClicked()
                 R.id.send_sms_to_group -> sendSMSToGroup()
                 R.id.send_email_to_group -> sendEmailToGroup()
                 R.id.assign_ringtone_to_group -> assignRingtoneToGroup()

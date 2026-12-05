@@ -32,7 +32,10 @@ import org.fossify.contacts.helpers.AVOID_CHANGING_TEXT_TAG
 import org.fossify.contacts.helpers.AVOID_CHANGING_VISIBILITY_TAG
 import org.fossify.contacts.helpers.Config
 import org.fossify.contacts.helpers.GROUP
+import org.fossify.contacts.helpers.getIosSecondaryTextColor
+import org.fossify.contacts.helpers.getIosSeparatorColor
 import org.fossify.contacts.interfaces.RefreshContactsListener
+import org.fossify.contacts.views.IosListDecoration
 import java.util.Locale
 
 abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(context: Context, attributeSet: AttributeSet) :
@@ -49,11 +52,38 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
     var skipHashComparing = false
     var forceListRedraw = false
 
+    private var isSearching = false
+    private var sectionLetters = listOf<String>()
+
+    /** The list of this page, used to keep the iOS large title in sync with its scroll position. */
+    val scrollingList: MyRecyclerView?
+        get() = if (::innerBinding.isInitialized) innerBinding.fragmentList else null
+
+    // iOS-like plain lists: inset hairlines and, in the contact list, sticky letter sections
+    private val listDecoration by lazy {
+        IosListDecoration(
+            context = context,
+            separatorStartInsetPx = getSeparatorInset(),
+            headerStartPx = resources.getDimensionPixelSize(R.dimen.ios_list_horizontal_margin),
+            getSectionTitle = { position ->
+                if (this is ContactsFragment && !isSearching) sectionLetters.getOrNull(position) else null
+            },
+            shouldDrawSeparator = { this !is FavoritesFragment || context.config.viewType != VIEW_TYPE_GRID }
+        )
+    }
+
+    private fun getSeparatorInset(): Int {
+        val insetDimen = if (context.config.showContactThumbnails) R.dimen.ios_contact_detailed_text_start else R.dimen.ios_list_horizontal_margin
+        return resources.getDimensionPixelSize(insetDimen)
+    }
+
     fun setupFragment(activity: SimpleActivity) {
         config = activity.config
         if (this.activity == null) {
             this.activity = activity
-            innerBinding.fragmentFab.beGoneIf(activity is InsertOrEditContactActivity)
+            // like on iOS, adding is done by the + button of the navigation bar
+            innerBinding.fragmentFab.beGone()
+            innerBinding.fragmentList.addItemDecoration(listDecoration)
             innerBinding.fragmentFab.setOnClickListener {
                 fabClicked()
             }
@@ -61,8 +91,6 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
             innerBinding.fragmentPlaceholder2.setOnClickListener {
                 placeholderClicked()
             }
-
-            innerBinding.fragmentPlaceholder2.underlineText()
 
             when (this) {
                 is ContactsFragment -> {
@@ -94,13 +122,20 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
 
         context.updateTextColors(innerBinding.fragmentWrapper.parent as ViewGroup)
         innerBinding.fragmentFastscroller?.updateColors(adjustedPrimaryColor)
+        innerBinding.fragmentPlaceholder.setTextColor(context.getIosSecondaryTextColor())
         innerBinding.fragmentPlaceholder2.setTextColor(adjustedPrimaryColor)
 
-        innerBinding.letterFastscroller?.textColor = textColor.getColorStateList()
+        // the iOS section index uses the accent color
+        innerBinding.letterFastscroller?.textColor = adjustedPrimaryColor.getColorStateList()
         innerBinding.letterFastscroller?.pressedTextColor = adjustedPrimaryColor
         innerBinding.letterFastscrollerThumb?.fontSize = context.getTextSize()
         innerBinding.letterFastscrollerThumb?.textColor = adjustedPrimaryColor.getContrastColor()
         innerBinding.letterFastscrollerThumb?.thumbColor = adjustedPrimaryColor.getColorStateList()
+
+        listDecoration.separatorColor = context.getIosSeparatorColor()
+        listDecoration.headerTextColor = context.getIosSecondaryTextColor()
+        listDecoration.headerBackgroundColor = context.getProperBackgroundColor()
+        innerBinding.fragmentList.invalidateItemDecorations()
     }
 
     fun startNameWithSurnameChanged(startNameWithSurname: Boolean) {
@@ -250,6 +285,8 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
     }
 
     fun showContactThumbnailsChanged(showThumbnails: Boolean) {
+        listDecoration.separatorStartInsetPx = getSeparatorInset()
+        innerBinding.fragmentList.invalidateItemDecorations()
         if (this is GroupsFragment) {
             (innerBinding.fragmentList.adapter as? GroupsAdapter)?.apply {
                 showContactThumbnails = showThumbnails
@@ -265,28 +302,34 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
 
     fun setupLetterFastscroller(contacts: List<Contact>) {
         val sorting = context.config.sorting
+        val startNameWithSurname = context.config.startNameWithSurname
+        sectionLetters = contacts.map { getSectionLetter(it, sorting, startNameWithSurname) }
+        innerBinding.fragmentList.invalidateItemDecorations()
         innerBinding.letterFastscroller?.setupWithRecyclerView(innerBinding.fragmentList, { position ->
-            try {
-                val contact = contacts[position]
-                var name = when {
-                    contact.isABusinessContact() -> contact.getFullCompany()
-                    sorting and SORT_BY_SURNAME != 0 && contact.surname.isNotEmpty() -> contact.surname
-                    sorting and SORT_BY_MIDDLE_NAME != 0 && contact.middleName.isNotEmpty() -> contact.middleName
-                    sorting and SORT_BY_FIRST_NAME != 0 && contact.firstName.isNotEmpty() -> contact.firstName
-                    context.config.startNameWithSurname -> contact.surname
-                    else -> contact.firstName
-                }
-
-                if (name.isEmpty()) {
-                    name = contact.getNameToDisplay()
-                }
-
-                val character = if (name.isNotEmpty()) name.substring(0, 1) else ""
-                FastScrollItemIndicator.Text(character.normalizeString().uppercase(Locale.getDefault()))
-            } catch (e: Exception) {
-                FastScrollItemIndicator.Text("")
-            }
+            FastScrollItemIndicator.Text(sectionLetters.getOrNull(position) ?: "")
         })
+    }
+
+    private fun getSectionLetter(contact: Contact, sorting: Int, startNameWithSurname: Boolean): String {
+        return try {
+            var name = when {
+                contact.isABusinessContact() -> contact.getFullCompany()
+                sorting and SORT_BY_SURNAME != 0 && contact.surname.isNotEmpty() -> contact.surname
+                sorting and SORT_BY_MIDDLE_NAME != 0 && contact.middleName.isNotEmpty() -> contact.middleName
+                sorting and SORT_BY_FIRST_NAME != 0 && contact.firstName.isNotEmpty() -> contact.firstName
+                startNameWithSurname -> contact.surname
+                else -> contact.firstName
+            }
+
+            if (name.isEmpty()) {
+                name = contact.getNameToDisplay()
+            }
+
+            val character = if (name.isNotEmpty()) name.substring(0, 1) else ""
+            character.normalizeString().uppercase(Locale.getDefault())
+        } catch (e: Exception) {
+            ""
+        }
     }
 
     fun fontSizeChanged() {
@@ -308,6 +351,11 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
     }
 
     fun onSearchQueryChanged(text: String) {
+        // search results have no letter sections nor index, like on iOS
+        isSearching = text.isNotEmpty()
+        if (this is ContactsFragment) {
+            innerBinding.letterFastscroller?.beVisibleIf(!isSearching)
+        }
         val adapter = innerBinding.fragmentList.adapter
         val fixedText = text.trim().replace("\\s+".toRegex(), " ")
         if (adapter is ContactsAdapter) {
@@ -356,6 +404,10 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
     }
 
     fun onSearchClosed() {
+        isSearching = false
+        if (this is ContactsFragment) {
+            innerBinding.letterFastscroller?.beVisible()
+        }
         if (innerBinding.fragmentList.adapter is ContactsAdapter) {
             (innerBinding.fragmentList.adapter as? ContactsAdapter)?.updateItems(contactsIgnoringSearch)
             setupLetterFastscroller(contactsIgnoringSearch)

@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- iOS-like card row with the name of a group -->
 <org.fossify.commons.views.MyTextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/contact_group"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_centerVertical="true"
-    android:background="?attr/selectableItemBackground"
+    android:background="@drawable/selector_clickable"
     android:ellipsize="end"
-    android:lines="1"
+    android:gravity="center_vertical|start"
     android:maxLines="1"
-    android:paddingStart="@dimen/small_margin"
-    android:paddingTop="@dimen/normal_margin"
-    android:paddingEnd="@dimen/normal_margin"
-    android:paddingBottom="@dimen/normal_margin"
-    android:singleLine="true"
-    android:textSize="@dimen/bigger_text_size" />
+    android:minHeight="@dimen/ios_card_row_min_height"
+    android:paddingStart="@dimen/ios_card_row_horizontal_padding"
+    android:paddingTop="@dimen/ios_card_row_vertical_padding"
+    android:paddingEnd="@dimen/ios_card_row_horizontal_padding"
+    android:paddingBottom="@dimen/ios_card_row_vertical_padding"
+    android:textAlignment="viewStart"
+    android:textSize="@dimen/ios_body_text_size" />

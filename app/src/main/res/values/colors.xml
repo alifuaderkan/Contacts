@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- iOS-like look, the rest of the palette comes from the (Material You) app theme -->
+    <color name="ios_pressed_highlight">#40808080</color>
+</resources>

@@ -4,14 +4,11 @@ import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.ShortcutInfo
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Icon
 import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import androidx.viewpager.widget.ViewPager
-import me.grantland.widget.AutofitHelper
 import org.fossify.commons.databases.ContactsDatabase
-import org.fossify.commons.databinding.BottomTablayoutItemBinding
 import org.fossify.commons.dialogs.ChangeViewTypeDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.*
@@ -30,10 +27,16 @@ import org.fossify.contacts.extensions.config
 import org.fossify.contacts.extensions.handleGenericContactClick
 import org.fossify.contacts.extensions.tryImportContactsFromFile
 import org.fossify.contacts.fragments.FavoritesFragment
+import org.fossify.contacts.fragments.GroupsFragment
 import org.fossify.contacts.fragments.MyViewPagerFragment
 import org.fossify.contacts.helpers.ALL_TABS_MASK
+import org.fossify.contacts.helpers.getIosTabBarItems
+import org.fossify.contacts.helpers.getIosTabLabel
+import org.fossify.contacts.helpers.getVisibleTabs
 import org.fossify.contacts.helpers.tabsList
+import org.fossify.contacts.helpers.updateIosTabBarColors
 import org.fossify.contacts.interfaces.RefreshContactsListener
+import org.fossify.contacts.views.IosNavigationBar
 import java.util.Arrays
 
 class MainActivity : SimpleActivity(), RefreshContactsListener {
@@ -46,10 +49,12 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
     private var storedStartNameWithSurname = false
     private var storedFontSize = 0
     private var storedShowTabs = 0
+    private var storedShowDialpadButton = false
 
     override var isSearchBarEnabled = true
 
     private val binding by viewBinding(ActivityMainBinding::inflate)
+    private lateinit var iosNavigationBar: IosNavigationBar
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,7 +63,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         setupOptionsMenu()
         refreshMenuItems()
         setupEdgeToEdge(
-            padBottomImeAndSystem = listOf(binding.mainTabsHolder),
+            padBottomImeAndSystem = listOf(binding.mainTabBar),
         )
         storeStateVariables()
         setupTabs()
@@ -102,9 +107,12 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             }
         }
 
+        if (storedShowDialpadButton != config.showDialpadButton) {
+            setupTabs()
+            refreshMenuItems()
+        }
+
         val properPrimaryColor = getProperPrimaryColor()
-        binding.mainTabsHolder.background = ColorDrawable(getProperBackgroundColor())
-        binding.mainTabsHolder.setSelectedTabIndicatorColor(properPrimaryColor)
         getAllFragments().forEach {
             it?.setupColors(getProperTextColor(), properPrimaryColor)
         }
@@ -131,14 +139,6 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             } else {
                 refreshContacts(ALL_TABS_MASK)
             }
-        }
-
-        val dialpadIcon =
-            resources.getColoredDrawableWithColor(org.fossify.commons.R.drawable.ic_dialpad_vector, properPrimaryColor.getContrastColor())
-        binding.mainDialpadButton.apply {
-            setImageDrawable(dialpadIcon)
-            background.applyColorFilter(properPrimaryColor)
-            beVisibleIf(config.showDialpadButton)
         }
 
         isFirstResume = false
@@ -170,6 +170,13 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
     private fun refreshMenuItems() {
         val currentFragment = getCurrentFragment()
         binding.mainMenu.requireToolbar().menu.apply {
+            findItem(R.id.add).title = getString(
+                when (currentFragment) {
+                    is FavoritesFragment -> org.fossify.commons.R.string.add_favorites
+                    is GroupsFragment -> R.string.create_group
+                    else -> org.fossify.commons.R.string.create_new_contact
+                }
+            )
             findItem(R.id.sort).isVisible = currentFragment != findViewById(R.id.groups_fragment)
             findItem(R.id.filter).isVisible = currentFragment != findViewById(R.id.groups_fragment)
             findItem(R.id.dialpad).isVisible = !config.showDialpadButton
@@ -177,6 +184,10 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             findItem(R.id.column_count).isVisible = currentFragment == findViewById(R.id.favorites_fragment) && config.viewType == VIEW_TYPE_GRID
             findItem(R.id.more_apps_from_us).isVisible =
                 resources.getBoolean(org.fossify.commons.R.bool.is_google_play_build)
+        }
+
+        if (::iosNavigationBar.isInitialized) {
+            iosNavigationBar.tintBarButtons()
         }
     }
 
@@ -197,6 +208,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
 
         binding.mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
+                R.id.add -> addItem()
                 R.id.sort -> showSortingDialog(showCustomSorting = getCurrentFragment() is FavoritesFragment)
                 R.id.filter -> showFilterDialog()
                 R.id.dialpad -> launchDialpad()
@@ -209,6 +221,14 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             }
             return@setOnMenuItemClickListener true
         }
+
+        iosNavigationBar = IosNavigationBar(binding.mainMenu)
+    }
+
+    /** The + button of the navigation bar adds whatever the current tab lists. */
+    private fun addItem() {
+        hideKeyboard()
+        getCurrentFragment()?.fabClicked()
     }
 
     private fun changeViewType() {
@@ -236,6 +256,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
 
     private fun updateMenuColors() {
         binding.mainMenu.updateColors()
+        iosNavigationBar.updateColors()
     }
 
     private fun storeStateVariables() {
@@ -244,6 +265,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             storedShowPhoneNumbers = showPhoneNumbers
             storedStartNameWithSurname = startNameWithSurname
             storedShowTabs = showTabs
+            storedShowDialpadButton = showDialpadButton
             storedFontSize = fontSize
         }
     }
@@ -280,89 +302,26 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
     }
 
     private fun getCurrentFragment(): MyViewPagerFragment<*>? {
-        val showTabs = config.showTabs
-        val fragments = arrayListOf<MyViewPagerFragment<*>>()
-        if (showTabs and TAB_CONTACTS != 0) {
-            fragments.add(findViewById(R.id.contacts_fragment))
+        val fragmentId = when (getVisibleTabs().getOrNull(binding.viewPager.currentItem)) {
+            TAB_CONTACTS -> R.id.contacts_fragment
+            TAB_FAVORITES -> R.id.favorites_fragment
+            TAB_GROUPS -> R.id.groups_fragment
+            else -> return null
         }
 
-        if (showTabs and TAB_FAVORITES != 0) {
-            fragments.add(findViewById(R.id.favorites_fragment))
-        }
-
-        if (showTabs and TAB_GROUPS != 0) {
-            fragments.add(findViewById(R.id.groups_fragment))
-        }
-
-        return fragments.getOrNull(binding.viewPager.currentItem)
+        return findViewById(fragmentId)
     }
 
     private fun setupTabColors() {
-        val activeView = binding.mainTabsHolder.getTabAt(binding.viewPager.currentItem)?.customView
-        updateBottomTabItemColors(activeView, true, getSelectedTabDrawableIds()[binding.viewPager.currentItem])
-
-        getInactiveTabIndexes(binding.viewPager.currentItem).forEach { index ->
-            val inactiveView = binding.mainTabsHolder.getTabAt(index)?.customView
-            updateBottomTabItemColors(inactiveView, false, getDeselectedTabDrawableIds()[index])
-        }
-
-        val bottomBarColor = getBottomNavigationBackgroundColor()
-        binding.mainTabsHolder.setBackgroundColor(bottomBarColor)
-    }
-
-    private fun getInactiveTabIndexes(activeIndex: Int) = (0 until binding.mainTabsHolder.tabCount).filter { it != activeIndex }
-
-    private fun getSelectedTabDrawableIds(): ArrayList<Int> {
-        val showTabs = config.showTabs
-        val icons = ArrayList<Int>()
-
-        if (showTabs and TAB_CONTACTS != 0) {
-            icons.add(org.fossify.commons.R.drawable.ic_person_vector)
-        }
-
-        if (showTabs and TAB_FAVORITES != 0) {
-            icons.add(org.fossify.commons.R.drawable.ic_star_vector)
-        }
-
-        if (showTabs and TAB_GROUPS != 0) {
-            icons.add(org.fossify.commons.R.drawable.ic_people_vector)
-        }
-
-        return icons
-    }
-
-    private fun getDeselectedTabDrawableIds(): ArrayList<Int> {
-        val showTabs = config.showTabs
-        val icons = ArrayList<Int>()
-
-        if (showTabs and TAB_CONTACTS != 0) {
-            icons.add(org.fossify.commons.R.drawable.ic_person_outline_vector)
-        }
-
-        if (showTabs and TAB_FAVORITES != 0) {
-            icons.add(org.fossify.commons.R.drawable.ic_star_outline_vector)
-        }
-
-        if (showTabs and TAB_GROUPS != 0) {
-            icons.add(org.fossify.commons.R.drawable.ic_people_outline_vector)
-        }
-
-        return icons
+        updateIosTabBarColors(binding.mainTabBar)
     }
 
     private fun initFragments() {
         binding.viewPager.offscreenPageLimit = tabsList.size - 1
-        binding.viewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-            override fun onPageScrollStateChanged(state: Int) {}
-
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
-
+        binding.viewPager.addOnPageChangeListener(object : ViewPager.SimpleOnPageChangeListener() {
             override fun onPageSelected(position: Int) {
-                binding.mainTabsHolder.getTabAt(position)?.select()
-                getAllFragments().forEach {
-                    it?.finishActMode()
-                }
-                refreshMenuItems()
+                binding.mainTabBar.select(position, notify = false)
+                onTabChanged(position)
             }
         })
 
@@ -372,9 +331,6 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         }
 
         handleExternalIntent()
-        binding.mainDialpadButton.setOnClickListener {
-            launchDialpad()
-        }
     }
 
     private fun handleExternalIntent() {
@@ -397,34 +353,52 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
     }
 
     private fun setupTabs() {
-        binding.mainTabsHolder.removeAllTabs()
-        tabsList.forEachIndexed { index, value ->
-            if (config.showTabs and value != 0) {
-                binding.mainTabsHolder.newTab().setCustomView(org.fossify.commons.R.layout.bottom_tablayout_item).apply tab@{
-                    customView?.let {
-                        BottomTablayoutItemBinding.bind(it)
-                    }?.apply {
-                        tabItemIcon.setImageDrawable(getTabIcon(index))
-                        tabItemLabel.text = getTabLabel(index)
-                        AutofitHelper.create(tabItemLabel)
-                        binding.mainTabsHolder.addTab(this@tab)
-                    }
-                }
-            }
+        val visibleTabs = getVisibleTabs()
+        binding.mainTabBar.apply {
+            setItems(getIosTabBarItems(visibleTabs, showKeypad = config.showDialpadButton))
+            onTabSelected = { position -> showTab(position) }
+            onTabReselected = { scrollCurrentListToTop() }
+            onActionClicked = { launchDialpad() }
+            beGoneIf(tabCount <= 1 && !config.showDialpadButton)
         }
 
-        binding.mainTabsHolder.onTabSelectionChanged(
-            tabUnselectedAction = {
-                updateBottomTabItemColors(it.customView, false, getDeselectedTabDrawableIds()[it.position])
-            },
-            tabSelectedAction = {
-                getCurrentFragment()?.onSearchQueryChanged(binding.mainMenu.getCurrentQuery())
-                binding.viewPager.currentItem = it.position
-                updateBottomTabItemColors(it.customView, true, getSelectedTabDrawableIds()[it.position])
-            }
-        )
+        val position = if (binding.viewPager.adapter == null) getDefaultTab() else binding.viewPager.currentItem
+        binding.mainTabBar.select(position, notify = false)
+        visibleTabs.getOrNull(position)?.let { iosNavigationBar.setLargeTitle(getIosTabLabel(it)) }
+    }
 
-        binding.mainTabsHolder.beGoneIf(binding.mainTabsHolder.tabCount == 1)
+    private fun showTab(position: Int) {
+        if (position < 0) {
+            return
+        }
+
+        binding.mainTabBar.select(position, notify = false)
+        if (binding.viewPager.currentItem != position) {
+            // onPageSelected takes care of the rest
+            binding.viewPager.currentItem = position
+        } else {
+            onTabChanged(position)
+        }
+    }
+
+    private fun onTabChanged(position: Int) {
+        getAllFragments().forEach {
+            it?.finishActMode()
+        }
+
+        if (binding.mainMenu.isSearchOpen) {
+            getCurrentFragment()?.onSearchQueryChanged(binding.mainMenu.getCurrentQuery())
+        }
+
+        getVisibleTabs().getOrNull(position)?.let { iosNavigationBar.setLargeTitle(getIosTabLabel(it)) }
+        iosNavigationBar.syncWith(getCurrentFragment()?.scrollingList)
+        refreshMenuItems()
+    }
+
+    /** Tapping the selected tab scrolls back to the top, like on iOS. */
+    private fun scrollCurrentListToTop() {
+        getCurrentFragment()?.scrollingList?.smoothScrollToPosition(0)
+        iosNavigationBar.expand()
     }
 
     private fun showSortingDialog(showCustomSorting: Boolean) {
@@ -484,7 +458,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
 
         if (binding.viewPager.adapter == null) {
             binding.viewPager.adapter = ViewPagerAdapter(this, tabsList, config.showTabs)
-            binding.viewPager.currentItem = getDefaultTab()
+            showTab(getDefaultTab())
         }
 
         ContactsHelper(this).getContacts { contacts ->
@@ -533,30 +507,10 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
     )
 
     private fun getDefaultTab(): Int {
-        val showTabsMask = config.showTabs
-        return when (config.defaultTab) {
-            TAB_LAST_USED -> config.lastUsedViewPagerPage
-            TAB_CONTACTS -> 0
-            TAB_FAVORITES -> if (showTabsMask and TAB_CONTACTS > 0) 1 else 0
-            else -> {
-                if (showTabsMask and TAB_GROUPS > 0) {
-                    if (showTabsMask and TAB_CONTACTS > 0) {
-                        if (showTabsMask and TAB_FAVORITES > 0) {
-                            2
-                        } else {
-                            1
-                        }
-                    } else {
-                        if (showTabsMask and TAB_FAVORITES > 0) {
-                            1
-                        } else {
-                            0
-                        }
-                    }
-                } else {
-                    0
-                }
-            }
+        val visibleTabs = getVisibleTabs()
+        return when (val defaultTab = config.defaultTab) {
+            TAB_LAST_USED -> if (config.lastUsedViewPagerPage < visibleTabs.size) config.lastUsedViewPagerPage else 0
+            else -> visibleTabs.indexOf(defaultTab).coerceAtLeast(0)
         }
     }
 

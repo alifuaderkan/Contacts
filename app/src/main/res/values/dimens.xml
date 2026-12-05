@@ -5,4 +5,69 @@
     <dimen name="contact_icons_size">40dp</dimen>
     <dimen name="dialpad_button_size">60dp</dimen>
     <dimen name="top_contact_image_height">300dp</dimen>
+    <!-- iOS-like look -->
+    <dimen name="ios_list_horizontal_margin">20dp</dimen>
+    <dimen name="ios_grouped_horizontal_margin">16dp</dimen>
+    <dimen name="ios_large_title_row_height">52dp</dimen>
+    <dimen name="ios_nav_bar_height">48dp</dimen>
+    <dimen name="ios_nav_title_side_margin">96dp</dimen>
+    <dimen name="ios_search_field_height">36dp</dimen>
+    <dimen name="ios_search_icon_width">32dp</dimen>
+    <dimen name="ios_search_clear_padding">9dp</dimen>
+    <dimen name="ios_row_min_height">48dp</dimen>
+    <dimen name="ios_avatar_size">40dp</dimen>
+    <dimen name="ios_avatar_text_gap">12dp</dimen>
+    <!-- where the text of a row with an avatar starts: list margin + avatar + gap -->
+    <dimen name="ios_contact_detailed_text_start">72dp</dimen>
+    <dimen name="ios_tab_bar_height">52dp</dimen>
+    <dimen name="ios_tab_icon_size">25dp</dimen>
+    <dimen name="ios_tab_item_padding_top">7dp</dimen>
+    <dimen name="ios_tab_label_margin_top">3dp</dimen>
+    <dimen name="ios_hairline">0.5dp</dimen>
+    <dimen name="ios_index_width">22dp</dimen>
+    <dimen name="ios_group_icon_padding">7dp</dimen>
+    <dimen name="ios_chevron_width">9dp</dimen>
+    <dimen name="ios_chevron_height">16dp</dimen>
+    <dimen name="ios_list_bottom_padding">12dp</dimen>
+    <dimen name="ios_placeholder_top_padding">48dp</dimen>
+
+    <dimen name="ios_large_title_text_size">34sp</dimen>
+    <dimen name="ios_title_text_size">28sp</dimen>
+    <dimen name="ios_body_text_size">17sp</dimen>
+    <dimen name="ios_nav_title_text_size">17sp</dimen>
+    <dimen name="ios_subhead_text_size">15sp</dimen>
+    <dimen name="ios_footnote_text_size">13sp</dimen>
+    <dimen name="ios_caption_text_size">12sp</dimen>
+    <dimen name="ios_tab_label_text_size">10sp</dimen>
+    <dimen name="ios_index_text_size">11sp</dimen>
+
+    <!-- iOS contact card -->
+    <dimen name="ios_card_avatar_size">112dp</dimen>
+    <dimen name="ios_card_name_top_margin">12dp</dimen>
+    <dimen name="ios_card_actions_top_margin">20dp</dimen>
+    <dimen name="ios_card_action_height">58dp</dimen>
+    <dimen name="ios_card_action_gap">8dp</dimen>
+    <dimen name="ios_card_action_icon_size">22dp</dimen>
+    <dimen name="ios_card_action_icon_top">9dp</dimen>
+    <dimen name="ios_card_action_icon_bottom">27dp</dimen>
+    <dimen name="ios_card_action_label_top">5dp</dimen>
+    <dimen name="ios_card_action_label_bottom">9dp</dimen>
+    <dimen name="ios_card_spacing">16dp</dimen>
+    <dimen name="ios_card_row_min_height">44dp</dimen>
+    <dimen name="ios_card_row_horizontal_padding">16dp</dimen>
+    <dimen name="ios_card_row_vertical_padding">10dp</dimen>
+    <dimen name="ios_card_row_value_top">3dp</dimen>
+    <dimen name="ios_card_page_bottom_padding">32dp</dimen>
+    <dimen name="ios_card_star_size">20dp</dimen>
+
+    <!-- iOS edit screen -->
+    <dimen name="ios_edit_photo_button_size">44dp</dimen>
+    <dimen name="ios_edit_photo_button_padding">10dp</dimen>
+    <dimen name="ios_edit_field_vertical_padding">11dp</dimen>
+    <dimen name="ios_edit_type_min_width">92dp</dimen>
+    <dimen name="ios_edit_type_max_width">132dp</dimen>
+    <dimen name="ios_edit_type_drawable_padding">4dp</dimen>
+    <dimen name="ios_edit_remove_size">40dp</dimen>
+    <dimen name="ios_edit_remove_padding">9dp</dimen>
+    <dimen name="ios_add_row_glyph_inset">11dp</dimen>
 </resources>

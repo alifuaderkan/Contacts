@@ -110,4 +110,20 @@
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
     -->
+
+    <!-- the short labels of the action buttons of the iOS-like contact card -->
+    <string name="ios_action_message">message</string>
+    <string name="ios_action_call">call</string>
+    <string name="ios_action_mail">mail</string>
+    <string name="ios_action_favorite">favorite</string>
+
+    <!-- the add rows of the iOS-like edit screen -->
+    <string name="ios_add_phone">add phone</string>
+    <string name="ios_add_email">add email</string>
+    <string name="ios_add_address">add address</string>
+    <string name="ios_add_im">add messenger</string>
+    <string name="ios_add_event">add date</string>
+    <string name="ios_add_website">add URL</string>
+    <string name="ios_add_group">add to group</string>
+    <string name="ios_add_photo">add photo</string>
 </resources>

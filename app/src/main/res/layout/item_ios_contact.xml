@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    iOS-like contact row: the name with the sorted part in bold, an optional monogram or photo
+    and an optional phone number below the name. Uses the ids of the commons contact rows.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/item_contact_frame"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/selector_clickable"
+    android:clickable="true"
+    android:focusable="true"
+    android:minHeight="@dimen/ios_row_min_height"
+    android:paddingStart="@dimen/ios_list_horizontal_margin"
+    android:paddingTop="@dimen/small_margin"
+    android:paddingEnd="@dimen/ios_index_width"
+    android:paddingBottom="@dimen/small_margin">
+
+    <ImageView
+        android:id="@+id/item_contact_image"
+        android:layout_width="@dimen/ios_avatar_size"
+        android:layout_height="@dimen/ios_avatar_size"
+        android:importantForAccessibility="no"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/item_contact_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/ios_avatar_text_gap"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAlignment="viewStart"
+        android:textDirection="locale"
+        android:textSize="@dimen/ios_body_text_size"
+        app:layout_constraintBottom_toTopOf="@+id/item_contact_number"
+        app:layout_constraintEnd_toStartOf="@+id/drag_handle_icon"
+        app:layout_constraintStart_toEndOf="@+id/item_contact_image"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_goneMarginStart="0dp"
+        tools:text="John Doe" />
+
+    <TextView
+        android:id="@+id/item_contact_number"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAlignment="viewStart"
+        android:textDirection="locale"
+        android:textSize="@dimen/ios_subhead_text_size"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/item_contact_name"
+        app:layout_constraintStart_toStartOf="@+id/item_contact_name"
+        app:layout_constraintTop_toBottomOf="@+id/item_contact_name"
+        tools:text="+1 555 0123"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/drag_handle_icon"
+        android:layout_width="@dimen/ios_row_min_height"
+        android:layout_height="@dimen/ios_row_min_height"
+        android:contentDescription="@null"
+        android:padding="@dimen/normal_margin"
+        android:src="@drawable/ic_drag_handle_vector"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

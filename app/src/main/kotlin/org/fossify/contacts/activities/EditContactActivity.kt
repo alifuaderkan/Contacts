@@ -131,6 +131,20 @@ import org.fossify.contacts.helpers.KEY_EMAIL
 import org.fossify.contacts.helpers.KEY_NAME
 import java.util.LinkedList
 import java.util.Locale
+import org.fossify.contacts.helpers.iosRoundedDrawable
+import org.fossify.contacts.helpers.getIosTertiaryTextColor
+import org.fossify.contacts.helpers.getIosSeparatorColor
+import org.fossify.contacts.helpers.getIosGroupedBackgroundColor
+import org.fossify.contacts.helpers.getIosCellColor
+import org.fossify.commons.extensions.setSystemBarsAppearance
+import org.fossify.commons.extensions.getColoredDrawableWithColor
+import android.widget.LinearLayout
+import android.text.style.ForegroundColorSpan
+import android.text.Spanned
+import android.text.SpannableString
+import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.Drawable
 
 class EditContactActivity : ContactActivity() {
     companion object {
@@ -364,6 +378,7 @@ class EditContactActivity : ContactActivity() {
         }
 
         updateTextColors(binding.contactScrollview)
+        applyIosStyle()
         numberViewToColor?.setTextColor(properPrimaryColor)
         emailViewToColor?.setTextColor(properPrimaryColor)
         wasActivityInitialized = true
@@ -373,6 +388,86 @@ class EditContactActivity : ContactActivity() {
             findItem(R.id.share).isVisible = contact?.id != 0
             findItem(R.id.open_with).isVisible = contact?.id != 0 && contact?.isPrivate() == false
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // the fields sit on the grouped iOS page, not below a photo
+        window.setSystemBarsAppearance(getIosGroupedBackgroundColor())
+        binding.contactWrapper.setBackgroundColor(getIosGroupedBackgroundColor())
+        setupIosToolbar()
+    }
+
+    /** iOS bar buttons: an accent chevron, the ellipsis menu and a "Save" text button. */
+    private fun setupIosToolbar() {
+        val accentColor = getProperPrimaryColor()
+        binding.contactToolbar.apply {
+            navigationIcon = resources.getColoredDrawableWithColor(R.drawable.ic_arrow_left_vector, accentColor)
+            overflowIcon = resources.getColoredDrawableWithColor(R.drawable.ic_ios_ellipsis_circle, accentColor)
+            val saveTitle = getString(org.fossify.commons.R.string.save)
+            menu.findItem(R.id.save).title = SpannableString(saveTitle).apply {
+                setSpan(ForegroundColorSpan(accentColor), 0, saveTitle.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+    }
+
+    /** Inset rounded cards with hairlines between the rows, like an iOS edit screen. */
+    private fun applyIosStyle() {
+        val accentColor = getProperPrimaryColor()
+        val cellColor = getIosCellColor()
+        binding.contactToggleFavorite.applyColorFilter(accentColor)
+        binding.contactChangePhoto.applyColorFilter(accentColor)
+
+        val cardsWithRows = arrayOf(
+            binding.contactNumbersCard to listOf(binding.contactNumbersHolder, binding.contactNumbersAddNew),
+            binding.contactEmailsCard to listOf(binding.contactEmailsHolder, binding.contactEmailsAddNew),
+            binding.contactAddressesCard to listOf(binding.contactAddressesHolder, binding.contactAddressesAddNew),
+            binding.contactImsCard to listOf(binding.contactImsHolder, binding.contactImsAddNew),
+            binding.contactEventsCard to listOf(binding.contactEventsHolder, binding.contactEventsAddNew),
+            binding.contactWebsitesCard to listOf(binding.contactWebsitesHolder, binding.contactWebsitesAddNew),
+            binding.contactGroupsCard to listOf(binding.contactGroupsHolder, binding.contactGroupsAddNew),
+            binding.contactNotesCard to listOf(binding.contactNotes),
+            binding.contactRingtoneCard to listOf(binding.contactRingtone),
+            binding.contactSourceCard to listOf(binding.contactSource),
+        )
+
+        cardsWithRows.forEach { (card, rows) ->
+            card.beVisibleIf(rows.any { it.isVisible() })
+        }
+
+        val nameCard = binding.contactNamesCard
+        nameCard.beVisibleIf((0 until nameCard.childCount).any { nameCard.getChildAt(it).isVisible() })
+
+        val cards = cardsWithRows.map { it.first } + nameCard
+        cards.forEach { card ->
+            card.background = iosRoundedDrawable(cellColor)
+            card.clipToOutline = true
+            card.dividerDrawable = getIosRowDivider()
+            card.showDividers = LinearLayout.SHOW_DIVIDER_MIDDLE
+        }
+
+        arrayOf(
+            binding.contactNumbersHolder, binding.contactEmailsHolder, binding.contactAddressesHolder, binding.contactImsHolder,
+            binding.contactEventsHolder, binding.contactWebsitesHolder, binding.contactGroupsHolder
+        ).forEach { holder ->
+            holder.dividerDrawable = getIosRowDivider()
+            holder.showDividers = LinearLayout.SHOW_DIVIDER_MIDDLE
+        }
+
+        val chevronColor = getIosTertiaryTextColor()
+        arrayOf(binding.contactRingtone, binding.contactSource).forEach { row ->
+            row.compoundDrawablesRelative.forEach { it?.mutate()?.setTint(chevronColor) }
+        }
+    }
+
+    private fun getIosRowDivider(): Drawable {
+        val hairline = GradientDrawable().apply {
+            setColor(getIosSeparatorColor())
+            setSize(1, resources.getDimensionPixelSize(R.dimen.ios_hairline).coerceAtLeast(1))
+        }
+
+        val inset = resources.getDimensionPixelSize(R.dimen.ios_card_row_horizontal_padding)
+        return InsetDrawable(hairline, inset, 0, 0, 0)
     }
 
     override fun onBackPressedCompat(): Boolean {

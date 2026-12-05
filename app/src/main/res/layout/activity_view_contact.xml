@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    iOS-like contact card: a big round photo or monogram with the name, a row of action buttons
+    and the details in inset rounded cards. The field icons of the Material layout are kept,
+    hidden, so the activity code keeps working.
+-->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,399 +14,286 @@
     <ScrollView
         android:id="@+id/contact_scrollview"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/contact_appbar"
+        android:clipToPadding="false"
         android:scrollbars="none"
         android:visibility="gone">
 
-        <RelativeLayout
+        <LinearLayout
             android:id="@+id/contact_holder"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/ios_card_page_bottom_padding">
 
             <ImageView
                 android:id="@+id/contact_photo"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/top_contact_image_height"
-                android:layout_marginBottom="@dimen/normal_margin"
+                android:layout_width="@dimen/ios_card_avatar_size"
+                android:layout_height="@dimen/ios_card_avatar_size"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/small_margin"
                 android:contentDescription="@string/change_photo"
                 android:scaleType="centerCrop"
                 tools:src="@drawable/ic_person_vector" />
 
+            <!-- iOS has no shadow below the photo, the activity still toggles it -->
             <ImageView
                 android:id="@+id/contact_photo_bottom_shadow"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/top_shadow_height"
-                android:layout_alignBottom="@+id/contact_photo"
-                android:background="@drawable/gradient_background"
-                android:contentDescription="@null" />
-
-            <ImageView
-                android:id="@+id/contact_toggle_favorite"
-                android:layout_width="@dimen/contact_actions_size"
-                android:layout_height="@dimen/contact_actions_size"
-                android:layout_alignStart="@+id/contact_photo"
-                android:layout_alignBottom="@id/contact_photo"
-                android:layout_margin="@dimen/medium_margin"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/toggle_favorite"
-                android:padding="@dimen/tiny_margin"
-                android:src="@drawable/ic_star_outline_vector"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_actions_holder"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignEnd="@+id/contact_photo"
-                android:layout_alignBottom="@id/contact_photo"
-                android:gravity="bottom|end"
-                android:paddingEnd="@dimen/medium_margin"
-                android:paddingBottom="@dimen/medium_margin">
-
-                <ImageView
-                    android:id="@+id/contact_send_email"
-                    android:layout_width="@dimen/contact_actions_size"
-                    android:layout_height="@dimen/contact_actions_size"
-                    android:adjustViewBounds="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/send_email"
-                    android:paddingStart="@dimen/small_margin"
-                    android:paddingEnd="@dimen/small_margin"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_mail_vector" />
-
-                <ImageView
-                    android:id="@+id/contact_start_call"
-                    android:layout_width="@dimen/contact_actions_size"
-                    android:layout_height="@dimen/contact_actions_size"
-                    android:layout_marginStart="@dimen/normal_margin"
-                    android:adjustViewBounds="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/call_contact"
-                    android:paddingStart="@dimen/small_margin"
-                    android:paddingEnd="@dimen/small_margin"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_phone_vector" />
-
-                <ImageView
-                    android:id="@+id/contact_send_sms"
-                    android:layout_width="@dimen/contact_actions_size"
-                    android:layout_height="@dimen/contact_actions_size"
-                    android:layout_marginStart="@dimen/normal_margin"
-                    android:adjustViewBounds="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/send_sms"
-                    android:paddingStart="@dimen/small_margin"
-                    android:paddingEnd="@dimen/small_margin"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_sms_vector" />
-
-            </LinearLayout>
-
-            <ImageView
-                android:id="@+id/contact_name_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_below="@+id/contact_photo"
-                android:layout_marginStart="@dimen/normal_margin"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_person_vector" />
+                android:visibility="gone" />
 
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/contact_name"
+                style="@style/IosCardName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_photo"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:background="?attr/selectableItemBackground"
-                android:maxLines="2"
-                android:paddingStart="@dimen/small_margin"
-                android:paddingTop="@dimen/normal_margin"
-                android:paddingEnd="@dimen/normal_margin"
-                android:paddingBottom="@dimen/normal_margin"
-                android:textSize="@dimen/bigger_text_size"
-                android:tooltipText="John Doe" />
-
-            <ImageView
-                android:id="@+id/contact_numbers_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_numbers_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_phone_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_emails_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_emails_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_mail_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_addresses_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_addresses_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_place_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_ims_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_ims_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_im"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_events_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_events_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_cake_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_notes_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_notes"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_label_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_ringtone_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_ringtone"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_bell_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_organization_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_organization_company"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_business_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_websites_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_websites_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_link_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_groups_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_groups_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_people_vector"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/contact_source_image"
-                android:layout_width="@dimen/contact_icons_size"
-                android:layout_height="@dimen/contact_icons_size"
-                android:layout_alignTop="@+id/contact_sources_holder"
-                android:layout_marginStart="@dimen/normal_margin"
-                android:contentDescription="@null"
-                android:paddingTop="@dimen/medium_margin"
-                android:paddingEnd="@dimen/small_margin"
-                android:paddingBottom="@dimen/small_margin"
-                android:src="@drawable/ic_account_box_vector"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_numbers_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_name"
-                android:layout_toEndOf="@+id/contact_numbers_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_emails_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_numbers_holder"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_addresses_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_emails_holder"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_ims_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_addresses_holder"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_events_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_ims_holder"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_websites_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_organization_job_position"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_groups_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_websites_holder"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/contact_sources_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_groups_holder"
-                android:layout_toEndOf="@+id/contact_name_image"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <org.fossify.commons.views.MyTextView
-                android:id="@+id/contact_notes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_events_holder"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/contact_notes_image"
-                android:background="?attr/selectableItemBackground"
-                android:lineSpacingExtra="@dimen/medium_margin"
-                android:paddingStart="@dimen/small_margin"
-                android:paddingTop="@dimen/normal_margin"
-                android:paddingBottom="@dimen/normal_margin"
-                android:textSize="@dimen/bigger_text_size"
-                android:visibility="gone" />
-
-            <org.fossify.commons.views.MyTextView
-                android:id="@+id/contact_ringtone"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_notes"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/contact_ringtone_image"
-                android:background="?attr/selectableItemBackground"
-                android:lineSpacingExtra="@dimen/medium_margin"
-                android:paddingStart="@dimen/small_margin"
-                android:paddingTop="@dimen/normal_margin"
-                android:paddingBottom="@dimen/normal_margin"
-                android:textSize="@dimen/bigger_text_size"
-                android:visibility="gone" />
-
-            <org.fossify.commons.views.MyTextView
-                android:id="@+id/contact_organization_company"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_ringtone"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/contact_organization_image"
-                android:background="?attr/selectableItemBackground"
-                android:lineSpacingExtra="@dimen/medium_margin"
-                android:paddingStart="@dimen/small_margin"
-                android:paddingTop="@dimen/normal_margin"
-                android:paddingBottom="@dimen/normal_margin"
-                android:textSize="@dimen/bigger_text_size"
-                android:visibility="gone" />
+                android:tooltipText="John Doe"
+                tools:text="John Doe" />
 
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/contact_organization_job_position"
+                style="@style/IosCardSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/contact_organization_company"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/contact_organization_image"
-                android:background="?attr/selectableItemBackground"
-                android:lineSpacingExtra="@dimen/medium_margin"
-                android:paddingStart="@dimen/small_margin"
-                android:paddingTop="@dimen/normal_margin"
-                android:paddingBottom="@dimen/normal_margin"
-                android:textSize="@dimen/bigger_text_size"
-                android:visibility="gone" />
+                android:visibility="gone"
+                tools:text="Designer"
+                tools:visibility="visible" />
 
-        </RelativeLayout>
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/contact_organization_company"
+                style="@style/IosCardSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:text="Acme Inc."
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/contact_actions_holder"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/ios_card_action_height"
+                android:layout_marginStart="@dimen/ios_grouped_horizontal_margin"
+                android:layout_marginTop="@dimen/ios_card_actions_top_margin"
+                android:layout_marginEnd="@dimen/ios_grouped_horizontal_margin"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/contact_send_sms"
+                    style="@style/IosCardAction"
+                    android:contentDescription="@string/send_sms">
+
+                    <ImageView
+                        android:id="@+id/contact_send_sms_icon"
+                        style="@style/IosCardActionIcon"
+                        android:src="@drawable/ic_ios_message_fill" />
+
+                    <TextView
+                        android:id="@+id/contact_send_sms_label"
+                        style="@style/IosCardActionLabel"
+                        android:text="@string/ios_action_message" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/contact_start_call"
+                    style="@style/IosCardAction"
+                    android:layout_marginStart="@dimen/ios_card_action_gap"
+                    android:contentDescription="@string/call_contact">
+
+                    <ImageView
+                        android:id="@+id/contact_start_call_icon"
+                        style="@style/IosCardActionIcon"
+                        android:src="@drawable/ic_ios_phone_fill" />
+
+                    <TextView
+                        android:id="@+id/contact_start_call_label"
+                        style="@style/IosCardActionLabel"
+                        android:text="@string/ios_action_call" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/contact_send_email"
+                    style="@style/IosCardAction"
+                    android:layout_marginStart="@dimen/ios_card_action_gap"
+                    android:contentDescription="@string/send_email">
+
+                    <ImageView
+                        android:id="@+id/contact_send_email_icon"
+                        style="@style/IosCardActionIcon"
+                        android:src="@drawable/ic_ios_mail_fill" />
+
+                    <TextView
+                        android:id="@+id/contact_send_email_label"
+                        style="@style/IosCardActionLabel"
+                        android:text="@string/ios_action_mail" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/contact_favorite_action"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/ios_card_action_gap"
+                    android:layout_weight="1">
+
+                    <!-- covers the whole button, so the whole button toggles the favorite -->
+                    <ImageView
+                        android:id="@+id/contact_toggle_favorite"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/toggle_favorite"
+                        android:paddingTop="@dimen/ios_card_action_icon_top"
+                        android:paddingBottom="@dimen/ios_card_action_icon_bottom"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_star_outline_vector" />
+
+                    <TextView
+                        android:id="@+id/contact_toggle_favorite_label"
+                        style="@style/IosCardActionLabel"
+                        android:layout_width="match_parent"
+                        android:layout_gravity="bottom"
+                        android:layout_marginBottom="@dimen/ios_card_action_label_bottom"
+                        android:importantForAccessibility="no"
+                        android:text="@string/ios_action_favorite" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/contact_numbers_holder"
+                style="@style/IosCard"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/contact_emails_holder"
+                style="@style/IosCard" />
+
+            <LinearLayout
+                android:id="@+id/contact_addresses_holder"
+                style="@style/IosCard" />
+
+            <LinearLayout
+                android:id="@+id/contact_ims_holder"
+                style="@style/IosCard" />
+
+            <LinearLayout
+                android:id="@+id/contact_events_holder"
+                style="@style/IosCard" />
+
+            <LinearLayout
+                android:id="@+id/contact_websites_holder"
+                style="@style/IosCard" />
+
+            <LinearLayout
+                android:id="@+id/contact_groups_holder"
+                style="@style/IosCard" />
+
+            <LinearLayout
+                android:id="@+id/contact_notes_card"
+                style="@style/IosCard">
+
+                <LinearLayout style="@style/IosCardRow">
+
+                    <TextView
+                        style="@style/IosCardRowLabel"
+                        android:text="@string/notes" />
+
+                    <org.fossify.commons.views.MyTextView
+                        android:id="@+id/contact_notes"
+                        style="@style/IosCardRowValue"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/contact_ringtone_card"
+                style="@style/IosCard">
+
+                <LinearLayout style="@style/IosCardRow">
+
+                    <TextView
+                        style="@style/IosCardRowLabel"
+                        android:text="@string/ringtone" />
+
+                    <org.fossify.commons.views.MyTextView
+                        android:id="@+id/contact_ringtone"
+                        style="@style/IosCardRowValue"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/contact_sources_holder"
+                style="@style/IosCard" />
+
+            <!-- iOS rows have no field icons, the activity still toggles and tints them -->
+            <RelativeLayout
+                android:id="@+id/contact_field_icons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/contact_name_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_person_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_numbers_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_phone_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_emails_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_mail_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_addresses_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_place_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_ims_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_im" />
+
+                <ImageView
+                    android:id="@+id/contact_events_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_cake_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_notes_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_label_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_ringtone_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_bell_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_organization_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_business_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_websites_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_link_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_groups_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_people_vector" />
+
+                <ImageView
+                    android:id="@+id/contact_source_image"
+                    style="@style/IosHiddenFieldIcon"
+                    android:src="@drawable/ic_account_box_vector" />
+            </RelativeLayout>
+        </LinearLayout>
     </ScrollView>
 
     <ImageView
@@ -415,13 +307,13 @@
         android:scaleType="fitCenter"
         android:visibility="gone" />
 
+    <!-- no shadow behind the bar on the plain iOS page -->
     <ImageView
         android:id="@+id/contact_photo_top_shadow"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/top_shadow_height"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/gradient_background_flipped"
-        android:contentDescription="@null" />
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:visibility="gone" />
 
     <org.fossify.commons.views.MyAppBarLayout
         android:id="@+id/contact_appbar"
@@ -435,7 +327,9 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/contact_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="@dimen/ios_nav_bar_height"
+            android:minHeight="@dimen/ios_nav_bar_height"
+            android:theme="@style/IosToolbarTheme"
             app:menu="@menu/menu_view_contact"
             app:navigationIcon="@drawable/ic_arrow_left_vector" />
 

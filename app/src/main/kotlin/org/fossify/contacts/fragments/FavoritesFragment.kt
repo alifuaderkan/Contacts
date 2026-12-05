@@ -5,7 +5,6 @@ import android.util.AttributeSet
 import com.google.gson.Gson
 import org.fossify.commons.extensions.areSystemAnimationsEnabled
 import org.fossify.commons.extensions.beGone
-import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.helpers.CONTACTS_GRID_MAX_COLUMNS_COUNT
 import org.fossify.commons.helpers.ContactsHelper
 import org.fossify.commons.helpers.TAB_FAVORITES
@@ -120,12 +119,12 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
     private fun setFavoritesViewType(viewType: Int) {
         val spanCount = context.config.contactsGridColumnCount
 
-        if (viewType == VIEW_TYPE_GRID) {
-            innerBinding.letterFastscroller.beGone()
-            innerBinding.fragmentList.layoutManager = MyGridLayoutManager(context, spanCount)
+        // iOS favorites have no section index
+        innerBinding.letterFastscroller.beGone()
+        innerBinding.fragmentList.layoutManager = if (viewType == VIEW_TYPE_GRID) {
+            MyGridLayoutManager(context, spanCount)
         } else {
-            innerBinding.letterFastscroller.beVisible()
-            innerBinding.fragmentList.layoutManager = MyLinearLayoutManager(context)
+            MyLinearLayoutManager(context)
         }
     }
 

@@ -3,14 +3,22 @@ package org.fossify.contacts.activities
 import android.content.ActivityNotFoundException
 import android.content.ContentUris
 import android.content.Intent
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.media.AudioManager
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.WindowManager
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
+import android.widget.TextView
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.FitCenter
@@ -44,6 +52,7 @@ class ViewContactActivity : ContactActivity() {
 
     companion object {
         private const val COMPARABLE_PHONE_NUMBER_LENGTH = 9
+        private const val IOS_ACTION_RADIUS_DP = 10f
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +71,10 @@ class ViewContactActivity : ContactActivity() {
 
     override fun onResume() {
         super.onResume()
+        // the card sits on the grouped iOS page, not below a photo
+        window.setSystemBarsAppearance(getIosGroupedBackgroundColor())
+        binding.contactWrapper.setBackgroundColor(getIosGroupedBackgroundColor())
+        setupIosToolbar()
         isViewIntent = intent.action == ContactsContract.QuickContact.ACTION_QUICK_CONTACT || intent.action == Intent.ACTION_VIEW
         if (isViewIntent) {
             handlePermission(PERMISSION_READ_CONTACTS) {
@@ -130,6 +143,74 @@ class ViewContactActivity : ContactActivity() {
         binding.contactToolbar.setNavigationOnClickListener {
             finish()
         }
+    }
+
+    /** iOS bar buttons: an accent chevron, the ellipsis menu and an "Edit" text button. */
+    private fun setupIosToolbar() {
+        val accentColor = getProperPrimaryColor()
+        binding.contactToolbar.apply {
+            navigationIcon = resources.getColoredDrawableWithColor(R.drawable.ic_arrow_left_vector, accentColor)
+            overflowIcon = resources.getColoredDrawableWithColor(R.drawable.ic_ios_ellipsis_circle, accentColor)
+            val editTitle = getString(org.fossify.commons.R.string.edit)
+            menu.findItem(R.id.edit).title = SpannableString(editTitle).apply {
+                setSpan(ForegroundColorSpan(accentColor), 0, editTitle.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+    }
+
+    /** Colors that iOS uses on a contact card, applied after the generic text colors. */
+    private fun applyIosStyle() {
+        val accentColor = getProperPrimaryColor()
+        val cellColor = getIosCellColor()
+        binding.contactOrganizationCompany.setTextColor(getIosSecondaryTextColor())
+        binding.contactOrganizationJobPosition.setTextColor(getIosSecondaryTextColor())
+
+        arrayOf(binding.contactSendSms, binding.contactStartCall, binding.contactSendEmail, binding.contactToggleFavorite).forEach {
+            it.background = iosPressableDrawable(cellColor, IOS_ACTION_RADIUS_DP)
+        }
+
+        arrayOf(binding.contactSendSmsIcon, binding.contactStartCallIcon, binding.contactSendEmailIcon, binding.contactToggleFavorite).forEach {
+            it.applyColorFilter(accentColor)
+        }
+
+        arrayOf(binding.contactSendSmsLabel, binding.contactStartCallLabel, binding.contactSendEmailLabel, binding.contactToggleFavoriteLabel).forEach {
+            it.setTextColor(accentColor)
+        }
+
+        binding.contactNotesCard.beVisibleIf(binding.contactNotes.isVisible())
+        binding.contactRingtoneCard.beVisibleIf(binding.contactRingtone.isVisible())
+        arrayOf(
+            binding.contactNumbersHolder, binding.contactEmailsHolder, binding.contactAddressesHolder, binding.contactImsHolder,
+            binding.contactEventsHolder, binding.contactWebsitesHolder, binding.contactGroupsHolder, binding.contactNotesCard,
+            binding.contactRingtoneCard, binding.contactSourcesHolder
+        ).forEach { card ->
+            card.background = iosRoundedDrawable(cellColor)
+            card.clipToOutline = true
+            card.dividerDrawable = getIosCardDivider()
+            card.showDividers = LinearLayout.SHOW_DIVIDER_MIDDLE
+        }
+
+        // like on iOS, what can be tapped to call, write or open is in the accent color
+        arrayOf(
+            binding.contactNumbersHolder to R.id.contact_number,
+            binding.contactEmailsHolder to R.id.contact_email,
+            binding.contactImsHolder to R.id.contact_im,
+            binding.contactWebsitesHolder to R.id.contact_website
+        ).forEach { (holder, valueId) ->
+            for (i in 0 until holder.childCount) {
+                holder.getChildAt(i).findViewById<TextView>(valueId)?.setTextColor(accentColor)
+            }
+        }
+    }
+
+    private fun getIosCardDivider(): Drawable {
+        val hairline = GradientDrawable().apply {
+            setColor(getIosSeparatorColor())
+            setSize(1, resources.getDimensionPixelSize(R.dimen.ios_hairline).coerceAtLeast(1))
+        }
+
+        val inset = resources.getDimensionPixelSize(R.dimen.ios_card_row_horizontal_padding)
+        return InsetDrawable(hairline, inset, 0, 0, 0)
     }
 
     private fun initContact() {
@@ -241,6 +322,7 @@ class ViewContactActivity : ContactActivity() {
         binding.contactSendEmail.setOnLongClickListener { toast(org.fossify.commons.R.string.send_email); true; }
 
         updateTextColors(binding.contactScrollview)
+        applyIosStyle()
         binding.contactToolbar.menu.findItem(R.id.open_with).isVisible = contact?.isPrivate() == false
     }
 
@@ -279,6 +361,7 @@ class ViewContactActivity : ContactActivity() {
         setupRingtone()
         setupOrganization()
         updateTextColors(binding.contactScrollview)
+        applyIosStyle()
     }
 
     private fun launchEditContact(contact: Contact, editExactContact: Boolean) {

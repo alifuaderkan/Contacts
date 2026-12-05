@@ -47,7 +47,6 @@ import org.fossify.contacts.helpers.*
 import org.fossify.contacts.interfaces.RefreshContactsListener
 import org.fossify.contacts.interfaces.RemoveFromGroupListener
 import java.util.Collections
-import androidx.core.graphics.drawable.toDrawable
 
 class ContactsAdapter(
     activity: SimpleActivity,
@@ -155,9 +154,7 @@ class ContactsAdapter(
                 if (showPhoneNumbers) org.fossify.commons.R.layout.item_contact_with_number_grid else org.fossify.commons.R.layout.item_contact_without_number_grid
             }
 
-            else -> {
-                if (showPhoneNumbers) org.fossify.commons.R.layout.item_contact_with_number else org.fossify.commons.R.layout.item_contact_without_number
-            }
+            else -> R.layout.item_ios_contact
         }
 
         return createViewHolder(layout, parent)
@@ -388,7 +385,10 @@ class ContactsAdapter(
             setupViewBackground(activity)
             findViewById<ConstraintLayout>(org.fossify.commons.R.id.item_contact_frame)?.isSelected = selectedKeys.contains(contact.id)
             val fullName = contact.getNameToDisplay()
-            findViewById<TextView>(org.fossify.commons.R.id.item_contact_name).text = if (textToHighlight.isEmpty()) fullName else {
+            val isListRow = viewType != VIEW_TYPE_GRID
+            findViewById<TextView>(org.fossify.commons.R.id.item_contact_name).text = if (textToHighlight.isEmpty()) {
+                if (isListRow && location != LOCATION_FAVORITES_TAB) contact.getIosStyledName(config.sorting) else fullName
+            } else {
                 val normalizedFullName = fullName.normalizeString()
                 val normalizedSearchText = textToHighlight.normalizeString()
                 if (normalizedFullName.contains(normalizedSearchText, true)) {
@@ -403,7 +403,12 @@ class ContactsAdapter(
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
             }
 
-            if (findViewById<TextView>(org.fossify.commons.R.id.item_contact_number) != null) {
+            val numberView = findViewById<TextView>(org.fossify.commons.R.id.item_contact_number)
+            if (isListRow) {
+                numberView?.beVisibleIf(showPhoneNumbers && contact.phoneNumbers.isNotEmpty())
+            }
+
+            if (numberView != null && (showPhoneNumbers || !isListRow)) {
                 val phoneNumberToUse = if (textToHighlight.isEmpty()) {
                     contact.phoneNumbers.firstOrNull()
                 } else {
@@ -415,10 +420,15 @@ class ContactsAdapter(
                 } else {
                     phoneNumberToUse?.value ?: ""
                 }
-                findViewById<TextView>(org.fossify.commons.R.id.item_contact_number).apply {
+                numberView.apply {
                     text = if (textToHighlight.isEmpty()) numberText else numberText.highlightTextPart(textToHighlight, properPrimaryColor, false, true)
-                    setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                    if (isListRow) {
+                        setTextColor(activity.getIosSecondaryTextColor())
+                        setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUBTITLE_TEXT_SCALE)
+                    } else {
+                        setTextColor(textColor)
+                        setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                    }
                 }
             }
 
@@ -441,8 +451,7 @@ class ContactsAdapter(
             }
 
             if (showContactThumbnails) {
-                val placeholderImage =
-                    SimpleContactsHelper(context).getContactLetterIcon(fullName).toDrawable(resources)
+                val placeholderImage = activity.getIosAvatarDrawable(fullName)
                 if (contact.photoUri.isEmpty() && contact.photo == null) {
                     findViewById<ImageView>(org.fossify.commons.R.id.item_contact_image).setImageDrawable(placeholderImage)
                 } else {
@@ -505,5 +514,9 @@ class ContactsAdapter(
 
     override fun onRowClear(myViewHolder: ViewHolder?) {
         onDragEndListener?.invoke()
+    }
+
+    companion object {
+        private const val SUBTITLE_TEXT_SCALE = 0.875f
     }
 }

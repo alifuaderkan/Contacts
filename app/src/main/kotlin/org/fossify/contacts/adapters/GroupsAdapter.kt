@@ -7,12 +7,13 @@ import android.view.ViewGroup
 import com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
 import org.fossify.commons.dialogs.ConfirmationDialog
+import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.groupsDB
 import org.fossify.commons.extensions.highlightTextPart
+import org.fossify.commons.extensions.setupViewBackground
 import org.fossify.commons.helpers.ContactsHelper
-import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.TAB_GROUPS
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.contacts.Group
@@ -22,6 +23,10 @@ import org.fossify.contacts.activities.SimpleActivity
 import org.fossify.contacts.databinding.ItemGroupBinding
 import org.fossify.contacts.dialogs.RenameGroupDialog
 import org.fossify.contacts.extensions.config
+import org.fossify.contacts.helpers.getIosFillColor
+import org.fossify.contacts.helpers.getIosSecondaryTextColor
+import org.fossify.contacts.helpers.getIosTertiaryTextColor
+import org.fossify.contacts.helpers.iosOvalDrawable
 import org.fossify.contacts.interfaces.RefreshContactsListener
 
 class GroupsAdapter(
@@ -154,12 +159,12 @@ class GroupsAdapter(
 
     private fun setupView(view: View, group: Group) {
         ItemGroupBinding.bind(view).apply {
+            groupFrame.setupViewBackground(activity)
             groupFrame.isSelected = selectedKeys.contains(group.id!!.toInt())
-            val titleWithCnt = "${group.title} (${group.contactsCount})"
             val groupTitle = if (textToHighlight.isEmpty()) {
-                titleWithCnt
+                group.title
             } else {
-                titleWithCnt.highlightTextPart(textToHighlight, properPrimaryColor)
+                group.title.highlightTextPart(textToHighlight, properPrimaryColor)
             }
 
             groupName.apply {
@@ -168,9 +173,18 @@ class GroupsAdapter(
                 text = groupTitle
             }
 
+            // iOS shows the member count in gray before the disclosure chevron
+            groupCount.apply {
+                setTextColor(activity.getIosSecondaryTextColor())
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                text = group.contactsCount.toString()
+            }
+
+            groupChevron.applyColorFilter(activity.getIosTertiaryTextColor())
             groupTmb.beVisibleIf(showContactThumbnails)
             if (showContactThumbnails) {
-                groupTmb.setImageDrawable(SimpleContactsHelper(activity).getColoredGroupIcon(group.title))
+                groupTmb.background = activity.iosOvalDrawable(activity.getIosFillColor())
+                groupTmb.applyColorFilter(properPrimaryColor)
             }
         }
     }

@@ -1,37 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- iOS-like card row: the messenger above the account -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/contact_im_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
-    android:paddingStart="@dimen/small_margin"
-    android:paddingTop="@dimen/normal_margin"
-    android:paddingEnd="@dimen/normal_margin"
-    android:paddingBottom="@dimen/normal_margin">
+    android:background="@drawable/selector_clickable"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/ios_card_row_min_height"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/ios_card_row_horizontal_padding"
+    android:paddingTop="@dimen/ios_card_row_vertical_padding"
+    android:paddingEnd="@dimen/ios_card_row_horizontal_padding"
+    android:paddingBottom="@dimen/ios_card_row_vertical_padding">
 
-    <org.fossify.commons.views.MyTextView
-        android:id="@+id/contact_im"
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_toStartOf="@+id/contact_im_type"
-        android:lines="1"
-        android:maxLines="1"
-        android:singleLine="true"
-        android:textSize="@dimen/bigger_text_size" />
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-    <org.fossify.commons.views.MyTextView
-        android:id="@+id/contact_im_type"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignTop="@+id/contact_im"
-        android:layout_alignBottom="@+id/contact_im"
-        android:layout_alignParentEnd="true"
-        android:layout_centerVertical="true"
-        android:gravity="end"
-        android:paddingStart="@dimen/medium_margin"
-        android:paddingEnd="@dimen/medium_margin"
-        android:text="@string/aim"
-        android:textSize="@dimen/bigger_text_size" />
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/contact_im_type"
+            style="@style/IosCardRowLabel"
+            android:text="@string/aim" />
 
-</RelativeLayout>
+        <TextView
+            android:id="@+id/contact_im"
+            style="@style/IosCardRowValue"
+            android:ellipsize="end"
+            android:maxLines="1"
+            tools:text="contact_im" />
+    </LinearLayout>
+
+</LinearLayout>

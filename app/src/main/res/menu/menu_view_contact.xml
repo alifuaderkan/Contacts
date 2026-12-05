@@ -3,21 +3,21 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="AppCompatResource,AlwaysShowAction">
+    <!-- like on iOS, a text button to edit and the rest in the ellipsis menu -->
     <item
         android:id="@+id/edit"
-        android:icon="@drawable/ic_edit_vector"
-        android:title="@string/edit_contact"
+        android:title="@string/edit"
         app:showAsAction="always" />
     <item
         android:id="@+id/share"
         android:icon="@drawable/ic_share_vector"
         android:title="@string/share"
-        app:showAsAction="always" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/delete"
         android:icon="@drawable/ic_delete_vector"
         android:title="@string/delete"
-        app:showAsAction="always" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/open_with"
         android:showAsAction="never"

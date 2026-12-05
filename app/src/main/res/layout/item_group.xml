@@ -1,46 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- iOS-like list row: optional glyph, the group name, its member count and a disclosure chevron -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/group_frame"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:background="@drawable/selector_clickable"
     android:clickable="true"
-    android:focusable="true"
-    android:foreground="@drawable/selector">
+    android:focusable="true">
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/group_holder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="@dimen/min_row_height"
-        android:paddingStart="@dimen/normal_margin"
-        android:paddingTop="@dimen/medium_margin"
-        android:paddingEnd="@dimen/activity_margin"
-        android:paddingBottom="@dimen/medium_margin">
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/ios_row_min_height"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/ios_list_horizontal_margin"
+        android:paddingTop="@dimen/small_margin"
+        android:paddingEnd="@dimen/normal_margin"
+        android:paddingBottom="@dimen/small_margin">
 
         <ImageView
             android:id="@+id/group_tmb"
-            android:layout_width="@dimen/normal_icon_size"
-            android:layout_height="@dimen/normal_icon_size"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/small_margin"
-            android:padding="@dimen/tiny_margin"
-            android:src="@drawable/ic_people_vector" />
+            android:layout_width="@dimen/ios_avatar_size"
+            android:layout_height="@dimen/ios_avatar_size"
+            android:layout_marginEnd="@dimen/ios_avatar_text_gap"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/ios_group_icon_padding"
+            android:src="@drawable/ic_ios_tab_groups" />
 
         <TextView
             android:id="@+id/group_name"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_toEndOf="@+id/group_tmb"
+            android:layout_weight="1"
             android:ellipsize="end"
-            android:gravity="center_vertical"
             android:maxLines="1"
-            android:paddingStart="@dimen/medium_margin"
-            android:paddingEnd="@dimen/activity_margin"
-            android:textSize="@dimen/big_text_size"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/ios_body_text_size"
             tools:text="Family" />
 
-    </RelativeLayout>
+        <TextView
+            android:id="@+id/group_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/medium_margin"
+            android:maxLines="1"
+            android:textSize="@dimen/ios_body_text_size"
+            tools:text="12" />
+
+        <ImageView
+            android:id="@+id/group_chevron"
+            android:layout_width="@dimen/ios_chevron_width"
+            android:layout_height="@dimen/ios_chevron_height"
+            android:layout_marginStart="@dimen/small_margin"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_ios_chevron_right" />
+
+    </LinearLayout>
 </FrameLayout>

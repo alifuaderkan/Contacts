@@ -7,4 +7,221 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <style name="IosLargeTitle">
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">@dimen/ios_large_title_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="IosNavTitle">
+        <item name="android:alpha">0</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">@dimen/ios_nav_title_text_size</item>
+    </style>
+
+    <style name="IosIndexTextAppearance">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/ios_index_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="IosTabLabel">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">@dimen/ios_tab_label_text_size</item>
+    </style>
+
+    <!-- iOS contact card -->
+    <style name="IosCardName">
+        <item name="android:layout_marginTop">@dimen/ios_card_name_top_margin</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:paddingStart">@dimen/activity_margin</item>
+        <item name="android:paddingEnd">@dimen/activity_margin</item>
+        <item name="android:textSize">@dimen/ios_title_text_size</item>
+    </style>
+
+    <style name="IosCardSubtitle">
+        <item name="android:layout_marginTop">@dimen/tiny_margin</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">@dimen/activity_margin</item>
+        <item name="android:paddingEnd">@dimen/activity_margin</item>
+        <item name="android:textSize">@dimen/ios_subhead_text_size</item>
+    </style>
+
+    <style name="IosCardAction">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="IosCardActionIcon">
+        <item name="android:layout_width">@dimen/ios_card_action_icon_size</item>
+        <item name="android:layout_height">@dimen/ios_card_action_icon_size</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="IosCardActionLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/ios_card_action_label_top</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">@dimen/tiny_margin</item>
+        <item name="android:paddingEnd">@dimen/tiny_margin</item>
+        <item name="android:textSize">@dimen/ios_caption_text_size</item>
+    </style>
+
+    <style name="IosCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/ios_grouped_horizontal_margin</item>
+        <item name="android:layout_marginTop">@dimen/ios_card_spacing</item>
+        <item name="android:layout_marginEnd">@dimen/ios_grouped_horizontal_margin</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="IosCardRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/ios_card_row_min_height</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/ios_card_row_horizontal_padding</item>
+        <item name="android:paddingTop">@dimen/ios_card_row_vertical_padding</item>
+        <item name="android:paddingEnd">@dimen/ios_card_row_horizontal_padding</item>
+        <item name="android:paddingBottom">@dimen/ios_card_row_vertical_padding</item>
+    </style>
+
+    <style name="IosCardRowLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textSize">@dimen/ios_subhead_text_size</item>
+    </style>
+
+    <style name="IosCardRowValue">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/ios_card_row_value_top</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textSize">@dimen/ios_body_text_size</item>
+    </style>
+
+    <style name="IosHiddenFieldIcon">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:contentDescription">@null</item>
+    </style>
+
+    <!-- iOS bar buttons with text: not in capitals and as big as the body text -->
+    <style name="IosToolbarTheme">
+        <item name="actionMenuTextAppearance">@style/IosToolbarMenuText</item>
+    </style>
+
+    <style name="IosToolbarMenuText" parent="TextAppearance.AppCompat.Widget.ActionBar.Menu">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/ios_body_text_size</item>
+        <item name="textAllCaps">false</item>
+    </style>
+
+    <!-- iOS edit screen -->
+    <style name="IosEditField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@null</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">@dimen/ios_card_row_min_height</item>
+        <item name="android:paddingStart">@dimen/ios_card_row_horizontal_padding</item>
+        <item name="android:paddingTop">@dimen/ios_edit_field_vertical_padding</item>
+        <item name="android:paddingEnd">@dimen/ios_card_row_horizontal_padding</item>
+        <item name="android:paddingBottom">@dimen/ios_edit_field_vertical_padding</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textCursorDrawable">@null</item>
+        <item name="android:textSize">@dimen/ios_body_text_size</item>
+    </style>
+
+    <style name="IosEditRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/ios_card_row_min_height</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="IosEditRows">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="IosEditRowField" parent="IosEditField">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingStart">@dimen/medium_margin</item>
+    </style>
+
+    <style name="IosEditTypeLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/ios_row_highlight</item>
+        <item name="android:drawableEnd">@drawable/ic_ios_disclosure</item>
+        <item name="android:drawablePadding">@dimen/ios_edit_type_drawable_padding</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:maxWidth">@dimen/ios_edit_type_max_width</item>
+        <item name="android:minWidth">@dimen/ios_edit_type_min_width</item>
+        <item name="android:paddingStart">@dimen/ios_card_row_horizontal_padding</item>
+        <item name="android:paddingEnd">@dimen/small_margin</item>
+        <item name="android:textSize">@dimen/ios_subhead_text_size</item>
+    </style>
+
+    <style name="IosEditRemoveButton">
+        <item name="android:layout_width">@dimen/ios_edit_remove_size</item>
+        <item name="android:layout_height">@dimen/ios_edit_remove_size</item>
+        <item name="android:layout_marginEnd">@dimen/small_margin</item>
+        <item name="android:background">@drawable/ios_icon_button_background</item>
+        <item name="android:contentDescription">@string/delete</item>
+        <item name="android:padding">@dimen/ios_edit_remove_padding</item>
+        <item name="android:src">@drawable/ic_minus_circle_vector</item>
+    </style>
+
+    <style name="IosAddRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/ios_card_row_min_height</item>
+        <item name="android:background">@drawable/ios_row_highlight</item>
+        <item name="android:paddingStart">@dimen/ios_card_row_horizontal_padding</item>
+        <item name="android:paddingTop">@dimen/ios_add_row_glyph_inset</item>
+        <item name="android:paddingEnd">@dimen/ios_card_row_horizontal_padding</item>
+        <item name="android:paddingBottom">@dimen/ios_add_row_glyph_inset</item>
+        <item name="android:src">@drawable/ic_ios_plus_circle_fill</item>
+    </style>
+
 </resources>
