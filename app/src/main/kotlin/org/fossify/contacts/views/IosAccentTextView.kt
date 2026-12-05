@@ -3,6 +3,7 @@ package org.fossify.contacts.views
 import android.content.Context
 import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatTextView
+import androidx.core.widget.TextViewCompat
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.contacts.helpers.toColorStateList
 
@@ -28,6 +29,6 @@ class IosAccentTextView @JvmOverloads constructor(
 
         val accentColor = context.getProperPrimaryColor()
         setTextColor(accentColor)
-        compoundDrawableTintList = accentColor.toColorStateList()
+        TextViewCompat.setCompoundDrawableTintList(this, accentColor.toColorStateList())
     }
 }

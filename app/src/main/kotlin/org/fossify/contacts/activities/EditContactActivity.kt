@@ -447,8 +447,9 @@ class EditContactActivity : ContactActivity() {
         }
 
         arrayOf(
-            binding.contactNumbersHolder, binding.contactEmailsHolder, binding.contactAddressesHolder, binding.contactImsHolder,
-            binding.contactEventsHolder, binding.contactWebsitesHolder, binding.contactGroupsHolder
+            binding.contactNumbersHolder, binding.contactEmailsHolder, binding.contactAddressesHolder,
+            binding.contactImsHolder, binding.contactEventsHolder, binding.contactWebsitesHolder,
+            binding.contactGroupsHolder
         ).forEach { holder ->
             holder.dividerDrawable = getIosRowDivider()
             holder.showDividers = LinearLayout.SHOW_DIVIDER_MIDDLE

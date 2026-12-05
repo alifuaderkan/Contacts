@@ -9,7 +9,6 @@ import android.provider.ContactsContract
 import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import androidx.viewpager.widget.ViewPager
-import org.fossify.commons.databinding.BottomTablayoutItemBinding
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.contacts.Contact
@@ -24,6 +23,10 @@ import org.fossify.contacts.helpers.ADD_NEW_CONTACT_NUMBER
 import org.fossify.contacts.helpers.KEY_EMAIL
 import org.fossify.contacts.helpers.KEY_NAME
 import org.fossify.contacts.interfaces.RefreshContactsListener
+import org.fossify.contacts.helpers.getIosSecondaryTextColor
+import org.fossify.contacts.helpers.getIosTabBarItems
+import org.fossify.contacts.helpers.updateIosTabBarColors
+import org.fossify.contacts.views.IosNavigationBar
 
 class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
     companion object {
@@ -38,6 +41,8 @@ class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
 
     private val binding by viewBinding(ActivityInsertEditContactBinding::inflate)
 
+    private lateinit var iosNavigationBar: IosNavigationBar
+
     private val contactsFavoritesList = arrayListOf(
         TAB_CONTACTS,
         TAB_FAVORITES
@@ -49,7 +54,7 @@ class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
         setupOptionsMenu()
         isSelectContactIntent = intent.action == Intent.ACTION_PICK
         setupEdgeToEdge(
-            padBottomImeAndSystem = listOf(binding.insertEditTabsHolder),
+            padBottomImeAndSystem = listOf(binding.insertEditTabBar),
         )
 
         if (isSelectContactIntent) {
@@ -112,10 +117,14 @@ class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
             }
             return@setOnMenuItemClickListener true
         }
+
+        iosNavigationBar = IosNavigationBar(binding.insertEditMenu)
+        iosNavigationBar.setLargeTitle(getString(org.fossify.commons.R.string.contacts_tab))
     }
 
     private fun updateMenuColors() {
         binding.insertEditMenu.updateColors()
+        iosNavigationBar.updateColors()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
@@ -142,7 +151,7 @@ class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
 
             override fun onPageSelected(position: Int) {
-                binding.insertEditTabsHolder.getTabAt(position)?.select()
+                binding.insertEditTabBar.select(position, notify = false)
                 getAllFragments().forEach {
                     it?.finishActMode()
                 }
@@ -153,47 +162,32 @@ class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
             refreshContacts(getTabsMask())
         }
 
-        binding.selectContactLabel.setTextColor(getProperPrimaryColor())
+        // an accent action row above a gray section header, like on iOS
+        binding.selectContactLabel.setTextColor(getIosSecondaryTextColor())
         binding.newContactTmb.setImageDrawable(
             resources.getColoredDrawableWithColor(
                 org.fossify.commons.R.drawable.ic_add_person_vector,
-                getProperTextColor()
+                getProperPrimaryColor()
             )
         )
-        binding.newContactName.setTextColor(getProperTextColor())
+        binding.newContactName.setTextColor(getProperPrimaryColor())
         binding.newContactHolder.setOnClickListener {
             createNewContact()
         }
     }
 
     private fun setupTabs() {
-        binding.insertEditTabsHolder.removeAllTabs()
-        contactsFavoritesList.forEachIndexed { index, value ->
-            if (config.showTabs and value != 0) {
-                binding.insertEditTabsHolder.newTab().setCustomView(org.fossify.commons.R.layout.bottom_tablayout_item).apply tab@{
-                    customView?.let {
-                        BottomTablayoutItemBinding.bind(it)
-                    }?.apply {
-                        tabItemIcon.setImageDrawable(getTabIcon(index))
-                        tabItemLabel.text = getTabLabel(index)
-                        binding.insertEditTabsHolder.addTab(this@tab)
-                    }
-                }
-            }
-        }
-
-        binding.insertEditTabsHolder.onTabSelectionChanged(
-            tabUnselectedAction = {
-                updateBottomTabItemColors(it.customView, false, getDeselectedTabDrawableIds()[it.position])
-            },
-            tabSelectedAction = {
+        val tabs = contactsFavoritesList.filter { config.showTabs and it != 0 }
+        binding.insertEditTabBar.apply {
+            setItems(getIosTabBarItems(tabs, showKeypad = false))
+            onTabSelected = { position ->
                 binding.insertEditMenu.closeSearch()
-                binding.viewPager.currentItem = it.position
-                updateBottomTabItemColors(it.customView, true, getSelectedTabDrawableIds()[it.position])
+                binding.viewPager.currentItem = position
             }
-        )
-
-        binding.insertEditTabsHolder.beGoneIf(binding.insertEditTabsHolder.tabCount == 1)
+            onTabReselected = { getCurrentFragment()?.scrollingList?.smoothScrollToPosition(0) }
+            select(0, notify = false)
+            beGoneIf(tabCount <= 1)
+        }
     }
 
     private fun getCurrentFragment(): MyViewPagerFragment<*>? {
@@ -212,29 +206,8 @@ class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
     }
 
     private fun setupTabColors() {
-        val activeView = binding.insertEditTabsHolder.getTabAt(binding.viewPager.currentItem)?.customView
-        updateBottomTabItemColors(activeView, true, getSelectedTabDrawableIds()[binding.viewPager.currentItem])
-
-        getInactiveTabIndexes(binding.viewPager.currentItem).forEach { index ->
-            val inactiveView = binding.insertEditTabsHolder.getTabAt(index)?.customView
-            updateBottomTabItemColors(inactiveView, false, getDeselectedTabDrawableIds()[index])
-        }
-
-        val bottomBarColor = getBottomNavigationBackgroundColor()
-        binding.insertEditTabsHolder.setBackgroundColor(bottomBarColor)
+        updateIosTabBarColors(binding.insertEditTabBar)
     }
-
-    private fun getInactiveTabIndexes(activeIndex: Int) = (0 until binding.insertEditTabsHolder.tabCount).filter { it != activeIndex }
-
-    private fun getSelectedTabDrawableIds() = arrayOf(
-        org.fossify.commons.R.drawable.ic_person_vector,
-        org.fossify.commons.R.drawable.ic_star_vector
-    )
-
-    private fun getDeselectedTabDrawableIds() = arrayOf(
-        org.fossify.commons.R.drawable.ic_person_outline_vector,
-        org.fossify.commons.R.drawable.ic_star_outline_vector
-    )
 
     override fun refreshContacts(refreshTabsMask: Int) {
         if (isDestroyed || isFinishing) {

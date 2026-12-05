@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/selector_clickable"
+    android:baselineAligned="false"
     android:gravity="center_vertical"
     android:minHeight="@dimen/ios_card_row_min_height"
     android:orientation="horizontal"

@@ -24,7 +24,11 @@ class IosAddRowView @JvmOverloads constructor(
     private val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LABEL_TEXT_SIZE_SP, resources.displayMetrics)
     }
-    private val labelGap = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, LABEL_GAP_DP, resources.displayMetrics)
+    private val labelGap = TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_DIP,
+        LABEL_GAP_DP,
+        resources.displayMetrics
+    )
 
     init {
         updateScaleType()

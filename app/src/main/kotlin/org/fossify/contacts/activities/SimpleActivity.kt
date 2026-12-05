@@ -2,16 +2,11 @@ package org.fossify.contacts.activities
 
 import android.content.ContentValues
 import android.content.Intent
-import android.graphics.drawable.Drawable
 import android.net.Uri
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.extensions.getColoredDrawableWithColor
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.helpers.KEY_PHONE
 import org.fossify.contacts.R
 import org.fossify.contacts.helpers.KEY_MAILTO
-import org.fossify.contacts.helpers.LOCATION_CONTACTS_TAB
-import org.fossify.contacts.helpers.LOCATION_FAVORITES_TAB
 
 open class SimpleActivity : BaseSimpleActivity() {
     override fun getAppIconIDs() = arrayListOf(
@@ -63,25 +58,5 @@ open class SimpleActivity : BaseSimpleActivity() {
         } else {
             null
         }
-    }
-
-    protected fun getTabIcon(position: Int): Drawable {
-        val drawableId = when (position) {
-            LOCATION_CONTACTS_TAB -> org.fossify.commons.R.drawable.ic_person_vector
-            LOCATION_FAVORITES_TAB -> org.fossify.commons.R.drawable.ic_star_vector
-            else -> org.fossify.commons.R.drawable.ic_people_vector
-        }
-
-        return resources.getColoredDrawableWithColor(drawableId, getProperTextColor())
-    }
-
-    protected fun getTabLabel(position: Int): String {
-        val stringId = when (position) {
-            LOCATION_CONTACTS_TAB -> org.fossify.commons.R.string.contacts_tab
-            LOCATION_FAVORITES_TAB -> org.fossify.commons.R.string.favorites_tab
-            else -> org.fossify.commons.R.string.groups_tab
-        }
-
-        return resources.getString(stringId)
     }
 }

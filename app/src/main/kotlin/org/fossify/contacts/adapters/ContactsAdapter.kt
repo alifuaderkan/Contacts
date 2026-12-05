@@ -387,7 +387,9 @@ class ContactsAdapter(
             val fullName = contact.getNameToDisplay()
             val isListRow = viewType != VIEW_TYPE_GRID
             findViewById<TextView>(org.fossify.commons.R.id.item_contact_name).text = if (textToHighlight.isEmpty()) {
-                if (isListRow && location != LOCATION_FAVORITES_TAB) contact.getIosStyledName(config.sorting) else fullName
+                // iOS bolds the sorted part of the name, but not in favorites
+                val isSortedList = isListRow && location != LOCATION_FAVORITES_TAB
+                if (isSortedList) contact.getIosStyledName(config.sorting) else fullName
             } else {
                 val normalizedFullName = fullName.normalizeString()
                 val normalizedSearchText = textToHighlight.normalizeString()

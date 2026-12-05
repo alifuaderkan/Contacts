@@ -78,16 +78,19 @@
                 android:layout_marginStart="@dimen/ios_grouped_horizontal_margin"
                 android:layout_marginTop="@dimen/ios_card_actions_top_margin"
                 android:layout_marginEnd="@dimen/ios_grouped_horizontal_margin"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <LinearLayout
                     android:id="@+id/contact_send_sms"
                     style="@style/IosCardAction"
+                    tools:ignore="UseCompoundDrawables"
                     android:contentDescription="@string/send_sms">
 
                     <ImageView
                         android:id="@+id/contact_send_sms_icon"
                         style="@style/IosCardActionIcon"
+                        android:contentDescription="@null"
                         android:src="@drawable/ic_ios_message_fill" />
 
                     <TextView
@@ -99,12 +102,14 @@
                 <LinearLayout
                     android:id="@+id/contact_start_call"
                     style="@style/IosCardAction"
+                    tools:ignore="UseCompoundDrawables"
                     android:layout_marginStart="@dimen/ios_card_action_gap"
                     android:contentDescription="@string/call_contact">
 
                     <ImageView
                         android:id="@+id/contact_start_call_icon"
                         style="@style/IosCardActionIcon"
+                        android:contentDescription="@null"
                         android:src="@drawable/ic_ios_phone_fill" />
 
                     <TextView
@@ -116,12 +121,14 @@
                 <LinearLayout
                     android:id="@+id/contact_send_email"
                     style="@style/IosCardAction"
+                    tools:ignore="UseCompoundDrawables"
                     android:layout_marginStart="@dimen/ios_card_action_gap"
                     android:contentDescription="@string/send_email">
 
                     <ImageView
                         android:id="@+id/contact_send_email_icon"
                         style="@style/IosCardActionIcon"
+                        android:contentDescription="@null"
                         android:src="@drawable/ic_ios_mail_fill" />
 
                     <TextView
@@ -231,7 +238,8 @@
                 android:id="@+id/contact_field_icons"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:visibility="gone">
+                android:visibility="gone"
+                tools:ignore="ContentDescription">
 
                 <ImageView
                     android:id="@+id/contact_name_image"

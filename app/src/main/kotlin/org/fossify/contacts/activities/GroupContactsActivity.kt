@@ -66,7 +66,11 @@ class GroupContactsActivity : SimpleActivity(), RemoveFromGroupListener, Refresh
 
     // iOS-like plain list with inset hairlines
     private val listDecoration by lazy {
-        val insetDimen = if (config.showContactThumbnails) R.dimen.ios_contact_detailed_text_start else R.dimen.ios_list_horizontal_margin
+        val insetDimen = if (config.showContactThumbnails) {
+            R.dimen.ios_contact_detailed_text_start
+        } else {
+            R.dimen.ios_list_horizontal_margin
+        }
         IosListDecoration(context = this, separatorStartInsetPx = resources.getDimensionPixelSize(insetDimen))
     }
 

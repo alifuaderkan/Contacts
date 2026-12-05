@@ -36,7 +36,11 @@ fun Context.getIosTabLabel(tab: Int): String {
 fun Context.getIosTabBarItems(tabs: List<Int>, showKeypad: Boolean): List<IosTabBar.Item> {
     val items = tabs.map { tab -> IosTabBar.Item(icon = getIosTabIcon(tab), label = getIosTabLabel(tab)) }
     return if (showKeypad) {
-        items + IosTabBar.Item(icon = R.drawable.ic_ios_tab_keypad, label = getString(R.string.dialpad), isAction = true)
+        items + IosTabBar.Item(
+            icon = R.drawable.ic_ios_tab_keypad,
+            label = getString(R.string.dialpad),
+            isAction = true
+        )
     } else {
         items
     }

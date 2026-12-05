@@ -165,24 +165,29 @@ class ViewContactActivity : ContactActivity() {
         binding.contactOrganizationCompany.setTextColor(getIosSecondaryTextColor())
         binding.contactOrganizationJobPosition.setTextColor(getIosSecondaryTextColor())
 
-        arrayOf(binding.contactSendSms, binding.contactStartCall, binding.contactSendEmail, binding.contactToggleFavorite).forEach {
-            it.background = iosPressableDrawable(cellColor, IOS_ACTION_RADIUS_DP)
-        }
+        binding.apply {
+            arrayOf(contactSendSms, contactStartCall, contactSendEmail, contactToggleFavorite).forEach {
+                it.background = iosPressableDrawable(cellColor, IOS_ACTION_RADIUS_DP)
+            }
 
-        arrayOf(binding.contactSendSmsIcon, binding.contactStartCallIcon, binding.contactSendEmailIcon, binding.contactToggleFavorite).forEach {
-            it.applyColorFilter(accentColor)
-        }
+            arrayOf(contactSendSmsIcon, contactStartCallIcon, contactSendEmailIcon, contactToggleFavorite).forEach {
+                it.applyColorFilter(accentColor)
+            }
 
-        arrayOf(binding.contactSendSmsLabel, binding.contactStartCallLabel, binding.contactSendEmailLabel, binding.contactToggleFavoriteLabel).forEach {
-            it.setTextColor(accentColor)
+            arrayOf(
+                contactSendSmsLabel, contactStartCallLabel, contactSendEmailLabel, contactToggleFavoriteLabel
+            ).forEach {
+                it.setTextColor(accentColor)
+            }
         }
 
         binding.contactNotesCard.beVisibleIf(binding.contactNotes.isVisible())
         binding.contactRingtoneCard.beVisibleIf(binding.contactRingtone.isVisible())
         arrayOf(
-            binding.contactNumbersHolder, binding.contactEmailsHolder, binding.contactAddressesHolder, binding.contactImsHolder,
-            binding.contactEventsHolder, binding.contactWebsitesHolder, binding.contactGroupsHolder, binding.contactNotesCard,
-            binding.contactRingtoneCard, binding.contactSourcesHolder
+            binding.contactNumbersHolder, binding.contactEmailsHolder, binding.contactAddressesHolder,
+            binding.contactImsHolder, binding.contactEventsHolder, binding.contactWebsitesHolder,
+            binding.contactGroupsHolder, binding.contactNotesCard, binding.contactRingtoneCard,
+            binding.contactSourcesHolder
         ).forEach { card ->
             card.background = iosRoundedDrawable(cellColor)
             card.clipToOutline = true

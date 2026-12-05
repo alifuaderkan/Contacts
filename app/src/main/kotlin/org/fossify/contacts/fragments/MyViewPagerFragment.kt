@@ -73,7 +73,11 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
     }
 
     private fun getSeparatorInset(): Int {
-        val insetDimen = if (context.config.showContactThumbnails) R.dimen.ios_contact_detailed_text_start else R.dimen.ios_list_horizontal_margin
+        val insetDimen = if (context.config.showContactThumbnails) {
+            R.dimen.ios_contact_detailed_text_start
+        } else {
+            R.dimen.ios_list_horizontal_margin
+        }
         return resources.getDimensionPixelSize(insetDimen)
     }
 

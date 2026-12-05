@@ -28,6 +28,7 @@
             android:id="@+id/contact_neighborhood"
             style="@style/IosEditRowField"
             android:paddingStart="@dimen/ios_card_row_horizontal_padding"
+            android:paddingEnd="@dimen/medium_margin"
             android:hint="@string/neighborhood"
             android:inputType="textCapWords" />
 
@@ -46,6 +47,7 @@
             android:id="@+id/contact_postcode"
             style="@style/IosEditRowField"
             android:paddingStart="@dimen/ios_card_row_horizontal_padding"
+            android:paddingEnd="@dimen/medium_margin"
             android:hint="@string/postcode"
             android:inputType="textCapWords" />
 
