@@ -1,81 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- like the main screen: the scrolling part with the iOS navigation bar, then the tab bar -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/insert_edit_coordinator"
+    android:id="@+id/insert_edit_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <org.fossify.commons.views.MySearchMenu
-        android:id="@+id/insert_edit_menu"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/insert_edit_coordinator"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <org.fossify.commons.views.MySearchMenu
+            android:id="@+id/insert_edit_menu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <RelativeLayout
+            android:id="@+id/insert_edit_contact_holder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <RelativeLayout
+                android:id="@+id/new_contact_holder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/selector_clickable"
+                android:minHeight="@dimen/ios_row_min_height"
+                android:paddingStart="@dimen/ios_list_horizontal_margin"
+                android:paddingTop="@dimen/small_margin"
+                android:paddingEnd="@dimen/activity_margin"
+                android:paddingBottom="@dimen/small_margin"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/new_contact_tmb"
+                    android:layout_width="@dimen/ios_avatar_size"
+                    android:layout_height="@dimen/ios_avatar_size"
+                    android:layout_centerVertical="true"
+                    android:padding="@dimen/small_margin"
+                    android:src="@drawable/ic_add_person_vector" />
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/new_contact_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@+id/new_contact_tmb"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingStart="@dimen/ios_avatar_text_gap"
+                    android:text="@string/create_new_contact"
+                    android:textSize="@dimen/ios_body_text_size" />
+
+            </RelativeLayout>
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/select_contact_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/new_contact_holder"
+                android:layout_marginStart="@dimen/ios_list_horizontal_margin"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:layout_marginBottom="@dimen/small_margin"
+                android:text="@string/add_to_existing_contact"
+                android:textAllCaps="true"
+                android:textSize="@dimen/ios_footnote_text_size"
+                android:visibility="gone" />
+
+            <org.fossify.commons.views.MyViewPager
+                android:id="@+id/view_pager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/select_contact_label" />
+
+        </RelativeLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <org.fossify.contacts.views.IosTabBar
+        android:id="@+id/insert_edit_tab_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <RelativeLayout
-        android:id="@+id/insert_edit_contact_holder"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <RelativeLayout
-            android:id="@+id/new_contact_holder"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/selector_clickable"
-            android:minHeight="@dimen/ios_row_min_height"
-            android:paddingStart="@dimen/ios_list_horizontal_margin"
-            android:paddingTop="@dimen/small_margin"
-            android:paddingEnd="@dimen/activity_margin"
-            android:paddingBottom="@dimen/small_margin"
-            android:visibility="gone">
-
-            <ImageView
-                android:id="@+id/new_contact_tmb"
-                android:layout_width="@dimen/ios_avatar_size"
-                android:layout_height="@dimen/ios_avatar_size"
-                android:layout_centerVertical="true"
-                android:padding="@dimen/small_margin"
-                android:src="@drawable/ic_add_person_vector" />
-
-            <org.fossify.commons.views.MyTextView
-                android:id="@+id/new_contact_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/new_contact_tmb"
-                android:ellipsize="end"
-                android:gravity="center_vertical"
-                android:maxLines="1"
-                android:paddingStart="@dimen/ios_avatar_text_gap"
-                android:text="@string/create_new_contact"
-                android:textSize="@dimen/ios_body_text_size" />
-
-        </RelativeLayout>
-
-        <org.fossify.commons.views.MyTextView
-            android:id="@+id/select_contact_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/new_contact_holder"
-            android:layout_marginStart="@dimen/ios_list_horizontal_margin"
-            android:layout_marginTop="@dimen/activity_margin"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="@string/add_to_existing_contact"
-            android:textAllCaps="true"
-            android:textSize="@dimen/ios_footnote_text_size"
-            android:visibility="gone" />
-
-        <org.fossify.commons.views.MyViewPager
-            android:id="@+id/view_pager"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_above="@+id/insert_edit_tab_bar"
-            android:layout_below="@+id/select_contact_label" />
-
-        <org.fossify.contacts.views.IosTabBar
-            android:id="@+id/insert_edit_tab_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true" />
-
-    </RelativeLayout>
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

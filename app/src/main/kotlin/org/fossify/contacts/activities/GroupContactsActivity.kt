@@ -24,6 +24,7 @@ import org.fossify.contacts.helpers.LOCATION_GROUP_CONTACTS
 import org.fossify.contacts.interfaces.RefreshContactsListener
 import org.fossify.contacts.interfaces.RemoveFromGroupListener
 import org.fossify.contacts.helpers.applyIosToolbarStyle
+import org.fossify.contacts.helpers.getIosSecondaryTextColor
 import org.fossify.contacts.helpers.getIosSeparatorColor
 import org.fossify.contacts.views.IosListDecoration
 
@@ -79,6 +80,7 @@ class GroupContactsActivity : SimpleActivity(), RemoveFromGroupListener, Refresh
         refreshContacts()
         setupTopAppBar(binding.groupContactsAppbar, NavigationIcon.Arrow)
         applyIosToolbarStyle(binding.groupContactsToolbar, getProperBackgroundColor())
+        binding.groupContactsPlaceholder.setTextColor(getIosSecondaryTextColor())
         listDecoration.separatorColor = getIosSeparatorColor()
         binding.groupContactsList.invalidateItemDecorations()
     }
