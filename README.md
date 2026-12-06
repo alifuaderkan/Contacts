@@ -1,46 +1,69 @@
-# Fossify Contacts
+# Fossify Contacts — iOS-style edition
 <img alt="Logo" src="graphics/icon.webp" width="120" />
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.contacts'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.contacts/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.contacts"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+An unofficial redesign of [Fossify Contacts](https://github.com/FossifyOrg/Contacts) that looks and feels like the iOS
+Contacts app, while keeping **Material You**: every color still comes from your theme or wallpaper. Only the shapes,
+spacing, typography and icons follow iOS.
 
-Introducing Fossify Contacts - the next evolution in contact management. Poised to redefine how you manage your contacts, our app combines simplicity with advanced features, tailored for both personal and professional use.  
+> [!NOTE]
+> This is a personal fork. It is not affiliated with or endorsed by Fossify.
+> For the original app, see the [Fossify Contacts repository](https://github.com/FossifyOrg/Contacts).
 
-🔍 **SMART SEARCH & FIELD CUSTOMIZATION:**  
-Locate contacts quickly with our intelligent search feature. Customize visible fields, enjoy a user-friendly interface, and find contacts effortlessly, saving time and enhancing productivity.
+## Download
 
-✉️ **GROUP MANAGEMENT & COMMUNICATION:**  
-Effortlessly manage contact groups for streamlined communication. Our app facilitates easy grouping for batch emails or SMS, with features to create favorite lists and rename groups, enhancing your organizational capabilities.
+Get the latest APK from **[Releases](https://github.com/alifuaderkan/Contacts/releases/latest)**.
 
-🔄 **RELIABLE BACKUP & EXPORT OPTIONS:**  
-Ensure your contacts are always safe with our reliable backup system. Seamlessly export or import contacts in vCard format, making data migration and backup a breeze.
+The APK is signed with this fork's own key but uses the same package name as Fossify Contacts, so it cannot be
+installed over the official app: uninstall Fossify Contacts first. Your contacts are stored by Android, not by the app,
+so they stay where they are.
 
-🌐 **OPEN-SOURCE TRANSPARENCY:**  
-Built on an open-source platform, Fossify Contacts champions transparency and user trust. Access our code on GitHub and become part of a community that values privacy, openness, and collaborative improvement.
+## What's different
 
-🖼️ **PERSONALIZED USER EXPERIENCE:**  
-Customize your contact management with ease. Our app offers flexible settings and design options, allowing you to tailor the interface to your liking. Sort contacts, choose themes, and personalize your experience for maximum convenience.
-
-🔋 **EFFICIENT & LIGHTWEIGHT:**  
-Optimized for performance, Fossify Contacts is designed to be light on your device's resources. It not only organizes your contacts efficiently but also contributes to longer battery life, ensuring smooth operation.
-
-🚀 **ADVANCED SYNCHRONIZATION:**  
-Whether you choose to store your contacts locally or prefer syncing them across devices using different means, our app ensures a smooth, efficient, and secure management experience.
-
-🔐 **PRIVACY-FIRST APPROACH:**  
-Your contact information remains confidential with Fossify Contacts. We prioritize your privacy, ensuring your data is never shared with third-party apps.
-
-🌙 **MODERN DESIGN & USER-FRIENDLY INTERFACE:**  
-Enjoy a clean, modern design with a user-friendly interface. The app features material design themes and a supports dynamic theming, providing a visually appealing and comfortable user experience.
-
-Download the app now and elevate your contact management to new heights. Your journey to efficient, secure, and intuitive contact organization begins here.
-
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
+- **Main screen:** a large title that collapses into the navigation bar, an iOS search field with Cancel, + and ellipsis
+  buttons instead of floating buttons, and a bottom tab bar with Contacts, Favorites, Groups and the Keypad.
+- **Lists:** the sorted part of the name in bold, monogram avatars, inset hairlines, sticky letter sections and an
+  accent-colored section index. Groups show their member count and a chevron.
+- **Contact card:** a big round photo or monogram, the name and job, rounded message / call / mail / favorite buttons
+  and the details in inset cards.
+- **Edit screen:** a round photo and every kind of detail in its own card, with accent type labels, "add phone",
+  "add email"… rows and a Save text button.
+- **Settings:** grouped inset sections with gray headers, values on the right with a chevron and iOS-like switches.
+- **Icons:** original iOS-style glyphs replace the Material icons in menus and contact details.
 
 <div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
+<img alt="Contacts" src="graphics/ios-style/contacts.webp" width="30%">
+<img alt="Contact card" src="graphics/ios-style/contact_card.webp" width="30%">
+<img alt="Edit contact" src="graphics/ios-style/edit_contact.webp" width="30%">
+<img alt="Contacts, dark" src="graphics/ios-style/contacts_dark.webp" width="30%">
+<img alt="Contact card, dark" src="graphics/ios-style/contact_card_dark.webp" width="30%">
+<img alt="Settings" src="graphics/ios-style/settings.webp" width="30%">
 </div>
+
+## Türkçe
+
+Fossify Contacts'ın iOS Kişiler uygulamasına benzeyen, resmi olmayan bir sürümü. Material You korunuyor: bütün renkler
+temadan ya da duvar kâğıdından geliyor; şekiller, boşluklar, yazılar ve ikonlar iOS'u takip ediyor.
+
+- En son APK'yı **[Releases](https://github.com/alifuaderkan/Contacts/releases/latest)** sayfasından indirin.
+- Resmi Fossify Contacts ile aynı paket adını ama farklı bir imzayı kullandığı için önce resmi uygulamayı kaldırın.
+  Kişileriniz uygulamada değil Android'de saklandığı için silinmez.
+- Yenilikler: büyük başlıklar ve alt sekme çubuğu, baş harfli yuvarlak avatarlar, kartlı kişi ekranı ve düzenleme
+  ekranı, gruplu ayarlar ve iOS tarzı ikonlar.
+
+## Building
+
+```bash
+./gradlew assembleFossRelease
+```
+
+Release builds are signed with `keystore.properties` or the `SIGNING_*` environment variables,
+see [keystore.properties_sample](keystore.properties_sample).
+
+## About Fossify Contacts
+
+Fossify Contacts is a privacy-friendly, open-source contact manager without ads or unnecessary permissions.
+Explore the other Fossify apps at https://www.fossify.org and their code at https://www.github.com/FossifyOrg.
+
+## License
+
+Fossify Contacts is licensed under the [GNU General Public License v3.0](LICENSE), and so is this fork.
