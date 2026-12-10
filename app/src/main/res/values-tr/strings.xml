@@ -98,4 +98,6 @@
     <string name="ios_add_website">URL ekle</string>
     <string name="ios_add_group">gruba ekle</string>
     <string name="ios_more">Diğer</string>
+    <string name="ios_done">Bitti</string>
+    <string name="ios_selected">%d seçildi</string>
 </resources>

@@ -28,6 +28,7 @@ import org.fossify.contacts.helpers.getIosSecondaryTextColor
 import org.fossify.contacts.helpers.getIosTertiaryTextColor
 import org.fossify.contacts.helpers.iosOvalDrawable
 import org.fossify.contacts.interfaces.RefreshContactsListener
+import org.fossify.contacts.helpers.applyIosActionMode
 
 class GroupsAdapter(
     activity: SimpleActivity, var groups: ArrayList<Group>, val refreshListener: RefreshContactsListener?, recyclerView: MyRecyclerView,
@@ -70,7 +71,9 @@ class GroupsAdapter(
 
     override fun getItemKeyPosition(key: Int) = groups.indexOfFirst { it.id!!.toInt() == key }
 
-    override fun onActionModeCreated() {}
+    override fun onActionModeCreated() {
+        activity.applyIosActionMode(actMode)
+    }
 
     override fun onActionModeDestroyed() {}
 

@@ -37,6 +37,7 @@ import org.fossify.contacts.helpers.getIosSeparatorColor
 import org.fossify.contacts.interfaces.RefreshContactsListener
 import org.fossify.contacts.views.IosListDecoration
 import java.util.Locale
+import org.fossify.contacts.helpers.toIosSectionLetter
 
 abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(context: Context, attributeSet: AttributeSet) :
     CoordinatorLayout(context, attributeSet) {
@@ -329,8 +330,7 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
                 name = contact.getNameToDisplay()
             }
 
-            val character = if (name.isNotEmpty()) name.substring(0, 1) else ""
-            character.normalizeString().uppercase(Locale.getDefault())
+            name.normalizeString().toIosSectionLetter()
         } catch (e: Exception) {
             ""
         }

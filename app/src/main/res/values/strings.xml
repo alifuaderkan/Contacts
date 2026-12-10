@@ -126,4 +126,6 @@
     <string name="ios_add_website">add URL</string>
     <string name="ios_add_group">add to group</string>
     <string name="ios_more">More</string>
+    <string name="ios_done">Done</string>
+    <string name="ios_selected">%d Selected</string>
 </resources>

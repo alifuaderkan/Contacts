@@ -142,6 +142,7 @@ class ContactsAdapter(
 
     override fun onActionModeCreated() {
         notifyDataSetChanged()
+        activity.applyIosActionMode(actMode)
     }
 
     override fun onActionModeDestroyed() {
