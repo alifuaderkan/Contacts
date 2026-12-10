@@ -11,6 +11,7 @@
         android:layout_height="wrap_content">
 
         <com.google.android.material.appbar.MaterialToolbar
+            android:theme="@style/IosToolbarTheme"
             android:id="@+id/group_contacts_toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"

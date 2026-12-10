@@ -140,6 +140,7 @@
     <!-- iOS bar buttons with text: not in capitals and as big as the body text -->
     <style name="IosToolbarTheme">
         <item name="actionMenuTextAppearance">@style/IosToolbarMenuText</item>
+        <item name="actionOverflowButtonStyle">@style/IosHiddenOverflowButton</item>
     </style>
 
     <style name="IosToolbarMenuText" parent="TextAppearance.AppCompat.Widget.ActionBar.Menu">
@@ -222,6 +223,11 @@
         <item name="android:paddingEnd">@dimen/ios_card_row_horizontal_padding</item>
         <item name="android:paddingBottom">@dimen/ios_add_row_glyph_inset</item>
         <item name="android:src">@drawable/ic_ios_plus_circle_fill</item>
+    </style>
+
+    <!-- the Material overflow button is replaced by the iOS "…" button and its context menu -->
+    <style name="IosHiddenOverflowButton" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:visibility">gone</item>
     </style>
 
 </resources>

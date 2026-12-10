@@ -149,6 +149,7 @@ class ViewContactActivity : ContactActivity() {
     private fun setupIosToolbar() {
         val accentColor = getProperPrimaryColor()
         binding.contactToolbar.apply {
+            setupIosOverflowMenu()
             navigationIcon = resources.getColoredDrawableWithColor(R.drawable.ic_arrow_left_vector, accentColor)
             overflowIcon = resources.getColoredDrawableWithColor(R.drawable.ic_ios_ellipsis_circle, accentColor)
             val editTitle = getString(org.fossify.commons.R.string.edit)

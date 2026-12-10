@@ -97,4 +97,5 @@
     <string name="ios_add_event">tarih ekle</string>
     <string name="ios_add_website">URL ekle</string>
     <string name="ios_add_group">gruba ekle</string>
+    <string name="ios_more">Diğer</string>
 </resources>

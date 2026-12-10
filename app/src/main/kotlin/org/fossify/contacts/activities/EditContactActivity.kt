@@ -136,6 +136,7 @@ import org.fossify.contacts.helpers.getIosTertiaryTextColor
 import org.fossify.contacts.helpers.getIosSeparatorColor
 import org.fossify.contacts.helpers.getIosGroupedBackgroundColor
 import org.fossify.contacts.helpers.getIosCellColor
+import org.fossify.contacts.helpers.setupIosOverflowMenu
 import org.fossify.commons.extensions.setSystemBarsAppearance
 import org.fossify.commons.extensions.getColoredDrawableWithColor
 import android.widget.LinearLayout
@@ -402,6 +403,7 @@ class EditContactActivity : ContactActivity() {
     private fun setupIosToolbar() {
         val accentColor = getProperPrimaryColor()
         binding.contactToolbar.apply {
+            setupIosOverflowMenu()
             navigationIcon = resources.getColoredDrawableWithColor(R.drawable.ic_arrow_left_vector, accentColor)
             overflowIcon = resources.getColoredDrawableWithColor(R.drawable.ic_ios_ellipsis_circle, accentColor)
             val saveTitle = getString(org.fossify.commons.R.string.save)
